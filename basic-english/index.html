@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Basic English</title>
+<title>Virtual Assistance Tool to Support the Basic English</title>
 <meta name="description" content="A free Basic English course (A1–A2) for English majors at Universidad Tecnológica de El Salvador: lessons with audio, pictures and an AI assistant.">
 <meta name="theme-color" content="#F1F2EF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F47AF'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-weight='700' font-size='34' fill='%23fff'%3EBE%3C/text%3E%3C/svg%3E">
@@ -57,7 +57,9 @@ p{margin:0 0 1em}
 .site-header{position:sticky;top:0;z-index:40;background:var(--bg);height:var(--header-h);transition:background-color 200ms ease}
 .site-header.scrolled{box-shadow:0 1px 0 var(--surface-2)} /* taste-skill-ignore: sticky bar */
 .site-header .wrap{display:flex;align-items:center;height:100%;gap:24px}
-.wordmark{font-family:var(--font-display);font-weight:800;font-size:1.3rem;letter-spacing:-0.035em;text-decoration:none;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:1.3rem;letter-spacing:-0.035em;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.05;white-space:nowrap;min-width:0}
+.wordmark .wm-top{font-family:var(--font-text);font-weight:500;font-size:0.78rem;letter-spacing:0.005em;color:var(--muted)}
+.wordmark .wm-main{font-size:1.3rem}
 .wordmark .ipa{font-size:0.95rem;color:var(--muted);font-weight:400}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);margin-left:auto}
 .nav a{text-decoration:none;font-size:1rem;padding:8px 0;position:relative}
@@ -412,6 +414,7 @@ body.ai-open .ai-fab,.ai-fab.away{opacity:0;pointer-events:none;transform:scale(
 /* ---------- footer ---------- */
 .site-footer{background:var(--night);color:var(--night-ink);margin-top:var(--gap-section);padding-top:clamp(64px,8vw,120px);padding-bottom:40px}
 .site-footer .name{font-family:var(--font-display);font-weight:800;font-size:clamp(3.2rem,0.5rem + 12.5vw,15rem);letter-spacing:-0.055em;line-height:0.85;margin:0 0 clamp(40px,5vw,72px);white-space:nowrap}
+.site-footer .name .name-top{display:block;font-family:var(--font-text);font-weight:500;font-size:clamp(1rem,0.6rem + 1.6vw,2.2rem);letter-spacing:0;line-height:1.2;color:var(--night-muted);margin-bottom:0.35em;white-space:normal}
 .site-footer .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,32px);row-gap:32px;color:var(--night-muted)}
 .site-footer .cols > div:nth-child(1){grid-column:1 / span 6}
 .site-footer .cols > div:nth-child(2){grid-column:7 / span 3}
@@ -671,7 +674,7 @@ dialog.lightbox p{color:#fff;margin:10px 0 0;font-size:var(--step-small)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="#">Basic English <span class="ipa">/ˈbeɪ.sɪk ˈɪŋ.ɡlɪʃ/</span></a>
+    <a class="wordmark" href="#" aria-label="Virtual Assistance Tool to Support the Basic English, home"><span class="wm-top">Virtual Assistance Tool to Support the</span><span class="wm-main">Basic English</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#" data-nav="home">Assistant</a>
@@ -681,14 +684,14 @@ dialog.lightbox p{color:#fff;margin:10px 0 0;font-size:var(--step-small)}
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <noscript><div class="wrap" style="padding:80px 0"><h1>Basic English</h1><p>This course needs JavaScript to show its lessons. Please enable it in your browser.</p></div></noscript>
+  <noscript><div class="wrap" style="padding:80px 0"><h1>Virtual Assistance Tool to Support the Basic English</h1><p>This course needs JavaScript to show its lessons. Please enable it in your browser.</p></div></noscript>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p class="name" aria-hidden="true">Basic English</p>
+    <p class="name" aria-hidden="true"><span class="name-top">Virtual Assistance Tool to Support the</span>Basic English</p>
     <div class="cols">
       <div>
-        <h2>Basic English</h2>
+        <h2>About the project</h2>
         <p>Virtual Assistance Tool to Support the Basic English Language Skills of English Major Students at Universidad Tecnológica de El Salvador.</p>
       </div>
       <div>
@@ -2452,16 +2455,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.clas
 const main = $('#main');
 function route(){
   const key = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean).pop() || '';
-  let html, title = 'Basic English', navKey = '';
+  let html, title = 'Virtual Assistance Tool to Support the Basic English', navKey = '';
   const ph = COURSE.find(p => p.id === key);
   CTX = { phase: ph || (LESSONS[key] && WHERE[key] ? WHERE[key].phase : null), lesson: LESSONS[key] && WHERE[key] ? key : null };
   if (!key){ html = viewHome(); navKey = 'home'; }
-  else if (key === 'course'){ html = viewCourse(); title = 'Course · Basic English'; navKey = 'course'; }
+  else if (key === 'course'){ html = viewCourse(); title = 'Course · Virtual Assistance Tool to Support the Basic English'; navKey = 'course'; }
   else if (key === 'assistant'){ html = viewHome(); navKey = 'home'; }
-  else if (key === 'about'){ html = viewAbout(); title = 'About · Basic English'; navKey = 'about'; }
-  else if (ph){ html = viewPhase(ph); title = phaseTitle(ph) + ' · Basic English'; navKey = 'course'; }
-  else if (LESSONS[key] && WHERE[key]){ html = viewLesson(key); title = LESSONS[key].title + ' · Basic English'; navKey = 'course'; }
-  else { html = viewNotFound(); title = 'Not found · Basic English'; }
+  else if (key === 'about'){ html = viewAbout(); title = 'About · Virtual Assistance Tool to Support the Basic English'; navKey = 'about'; }
+  else if (ph){ html = viewPhase(ph); title = phaseTitle(ph) + ' · Virtual Assistance Tool to Support the Basic English'; navKey = 'course'; }
+  else if (LESSONS[key] && WHERE[key]){ html = viewLesson(key); title = LESSONS[key].title + ' · Virtual Assistance Tool to Support the Basic English'; navKey = 'course'; }
+  else { html = viewNotFound(); title = 'Not found · Virtual Assistance Tool to Support the Basic English'; }
   CTX = { phase: ph || (LESSONS[key] && WHERE[key] ? WHERE[key].phase : null), lesson: LESSONS[key] && WHERE[key] ? key : null };
   if (canSpeak) synth.cancel(); current = null;
   main.innerHTML = `<div class="view">${html}</div>`;
