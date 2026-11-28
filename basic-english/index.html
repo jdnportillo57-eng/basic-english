@@ -700,7 +700,7 @@ dialog.lightbox p{color:#fff;margin:10px 0 0;font-size:var(--step-small)}
         <ul><li><a href="#">AI assistant</a></li><li><a href="#about">About the team</a></li></ul>
       </div>
     </div>
-    <p class="fine">Universidad Tecnológica de El Salvador · 2026. Lesson pictures, audio and video by the project team. Photographs from Unsplash.</p>
+    <p class="fine">Universidad Tecnológica de El Salvador · 2026. Illustrations created for this project with Google Gemini (AI).</p>
   </div>
 </footer>
 <button class="ai-fab" id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel"><span class="ai-dot" aria-hidden="true"></span><span class="ai-fab-label">Ask the assistant</span></button>
@@ -782,7 +782,7 @@ const COURSE = [
   line: 'Next, plans for the future.',
   lead: 'Plans with be going to, arrangements with the present continuous, decisions with will, and experiences with the present perfect.',
   quiz: 'https://share.gemini.google/PqBoxl6WkrEL',
-  intro: { video: '1dNukqxNUcnzXFwqr3Rhw8u9TrgnxQtlE', title: 'An overview of Module 3' },
+  intro: { video: '1pzfn5fDG4m-PMVO2ROEjBbNYnEhaxvBt', title: 'An overview of Module 3' },
   cover: 'u.cover3',
   units: [{ title: '', lessons: ['going-to','present-continuous-future','will','present-perfect'] }],
   check: [
@@ -799,7 +799,7 @@ const COURSE = [
   line: 'Finally, longer sentences.',
   lead: 'Real possibilities with the first conditional, verb patterns, relative clauses and the passive voice.',
   quiz: '',
-  intro: { video: '1Kpxb5udIkUgF2H-F9Ls5QJFZmkiq4xAj', title: 'Welcome to Module 4' },
+  intro: { video: '15S-1xBiprw6-ihi19RzD3RLdYvRzKdiS', title: 'Welcome to Module 4' },
   cover: 'u.cover4',
   units: [{ title: '', lessons: ['first-conditional','verb-patterns','relative-clauses','passive-voice'] }],
   check: [
@@ -1760,6 +1760,7 @@ f Will + subject + verb + complement?
 'present-perfect': { title: 'The present perfect', ipa: '/ˈprez.ənt ˈpɜː.fɪkt/', body: `
 p We use the present perfect for past actions connected to the present, for life experiences, for actions that started in the past and continue now, and for recent actions when the exact time is not important.
 f Subject + have / has + past participle + complement
+video 1XEtDpuxRjRMcuwpO8SeTL0ZwfTeso6-p | Video: the present perfect
 ## Affirmative
 - I have visited Paris twice.
 - You have finished the project.
@@ -1811,7 +1812,7 @@ video 1zRbH8BAKFQ5IxBXKsj3bgyLJK44TMoU4 | Video: the first conditional
 `},
 'verb-patterns': { title: 'Verb patterns: infinitives and gerunds', ipa: '/ˈdʒer.ənd/', body: `
 p Use verb patterns to talk about personal preferences, ambitions, career goals and hobbies. In this lesson you will learn the difference between verb + infinitive and verb + -ing, when to use each one and the exceptions.
-video 19kj41bl8b3V48tDK-T6AK5r-_z99HPuN | Video: verb patterns
+video 1bmSkD2phvx40CV8ecTSqF84hw0qbfTAk | Video: infinitives and verb patterns
 ## What are infinitive and -ing patterns?
 d infinitive pattern | to + base verb: to eat, to swim, to read. Some verbs are followed by this form.
 d -ing pattern | the verb ends in -ing: eating, swimming, reading. Some verbs need this form after them.
@@ -2205,10 +2206,10 @@ function viewAbout(){
         <div><p><strong>${esc(ABOUT.leader.name)}</strong>, team leader.</p><p>${esc(ABOUT.leader.text)}</p></div>
       </div>
       <h2>Credits</h2>
-      <p>Lesson illustrations, audio and video were created by the project team. Photographs are from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, free to use under the Unsplash License, by ${ABOUT.photoCredits.map(h => `<a href="https://unsplash.com/@${esc(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join(', ')}.</p>
+      <p>All illustrations on this site were created for this project with Google Gemini (AI). The lesson audio and video were also made for this project. No stock photos are used.</p>
     </div>
     <figure style="grid-column:9 / -1;margin:0" class="about-fig">
-      <img src="${imgUrl('u.about')}" alt="University students studying together with laptops" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface)">
+      <img src="${imgUrl('u.about')}" alt="Illustration of students studying together with laptops" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface)">
     </figure>
   </div>`;
 }
