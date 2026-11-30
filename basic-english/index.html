@@ -668,6 +668,74 @@ dialog.lightbox p{color:#fff;margin:10px 0 0;font-size:var(--step-small)}
 .ai-band .chip{border-radius:14px;text-align:left;line-height:1.35;padding:10px 16px}
 @media (max-width:900px){main{padding-bottom:84px}}
 
+/* ---------- home: original assistant + instructions (2026-11-30) ---------- */
+.stage{display:block}
+.stage-copy{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,40px);align-items:center;padding-block:clamp(12px,3vh,32px) clamp(20px,3vh,32px)}
+.stage-copy h1{grid-column:1 / span 7;font-size:clamp(2.1rem,1rem + 3vw,4rem);line-height:1;letter-spacing:-0.035em;max-width:16ch;text-wrap:balance}
+.stage-side{grid-column:8 / -1;display:flex;flex-direction:column;gap:18px}
+.stage-side .stage-lead{margin:0;max-width:none}
+.instructions{background:var(--surface);border-left:5px solid #F2BE5C;padding:16px 20px 16px 18px;border-radius:0 10px 10px 0}
+.instructions h2,.instructions h3{font-family:var(--font-display);font-size:1.15rem;font-weight:800;letter-spacing:-0.01em;margin:0 0 8px;color:var(--ink)}
+.instructions .ins-about{margin:0 0 8px;font-weight:700}
+.instructions ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.instructions li{line-height:1.45}
+.instructions li::marker{font-weight:800;color:var(--accent)}
+.old-chat{background:#060d17;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.45)} /* taste-skill-ignore: the app window */
+.old-chat-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px 10px 18px;background:#0B1A2E;color:#DCE6F5}
+.old-chat-bar p{margin:0;font-size:0.95rem;font-weight:600}
+.old-chat iframe{display:block;width:100%;height:min(78svh,720px);min-height:520px;border:0;background:#060d17}
+.btn.open-win{background:#F2BE5C;color:#0E1B2E;min-height:42px;padding:8px 18px}
+.btn.open-win:hover{background:#E9AE3E}
+.btn.open-win svg{width:18px;height:18px}
+@media (max-width:980px){
+  .stage-copy h1,.stage-side{grid-column:1 / -1}
+  .stage-copy h1{margin-bottom:16px}
+  .old-chat{margin-inline:calc(var(--margin) * -1);border-radius:0}
+  .old-chat iframe{height:min(80svh,700px)}
+}
+
+/* ---------- lessons: content, practice, evaluation ---------- */
+.word-line span:last-child{font-size:var(--step-small)}
+.parts-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+.parts-nav button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 8px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background-color 160ms ease,transform 140ms var(--ease-out)}
+.parts-nav button:hover{background:var(--surface-2)}
+.parts-nav button:active{transform:scale(0.97)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--font-display);font-weight:800;font-size:0.95rem;flex:none}
+.part{margin-top:clamp(40px,5vw,72px);scroll-margin-top:calc(var(--header-h) + 16px)}
+.part:focus{outline:none}
+.part-h{display:flex;align-items:center;gap:14px;font-size:clamp(1.6rem,1.1rem + 1.6vw,2.4rem);padding-bottom:14px;border-bottom:2px solid var(--ink);margin:0 0 24px}
+.part-h .num{width:40px;height:40px;font-size:1.15rem}
+.part .instructions{margin-bottom:28px}
+.part .ai-band{margin-top:0}
+.ai-band h3{margin:0 0 10px;color:#fff;font-family:var(--font-display);font-size:clamp(1.3rem,1rem + 1vw,1.8rem);letter-spacing:-0.02em}
+.practice-write{margin-top:20px;background:var(--surface);padding:clamp(18px,2.4vw,28px)}
+.practice-write label{display:block;margin-bottom:12px;font-size:1.05rem}
+.pw-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pw-row textarea{flex:1 1 280px;min-height:56px;resize:vertical;font:inherit;padding:12px 14px;border:2px solid var(--surface-2);border-radius:10px;background:#fff;color:var(--ink)}
+.pw-row textarea:focus{outline:none;border-color:var(--accent)}
+.pw-row .btn svg{width:18px;height:18px}
+.check-lesson .eval-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.check-lesson .eval-head p{margin:0;color:var(--muted)}
+.check-lesson .score{font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+.check-lesson .qlist{margin:0}
+.check-lesson .opt span{background:var(--surface)}
+.check-lesson .opt input:hover + span{background:var(--surface-2)}
+.check-lesson .opt.right span{background:var(--ok);color:#fff}
+.check-lesson .opt.wrong span{background:var(--no);color:#fff}
+.eval-done{display:flex;gap:10px;align-items:center;background:var(--ok-bg);color:var(--ok);font-weight:700;padding:14px 18px;border-radius:10px}
+.eval-done svg{width:20px;height:20px;flex:none}
+
+/* ---------- assistant panel: highlighted restart, new window ---------- */
+.chat-reset{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;border:0;border-radius:999px;background:#F2BE5C;color:#0E1B2E;font:inherit;font-weight:800;font-size:0.92rem;cursor:pointer;box-shadow:0 0 0 3px rgba(242,190,92,.35);transition:background-color 160ms ease,transform 140ms var(--ease-out)}
+.chat-reset:hover{background:#E9AE3E}
+.chat-reset:active{transform:scale(0.95)}
+.chat-reset svg{width:18px;height:18px}
+.frame-note .btn.open-win{margin-top:4px}
+@media (max-width:560px){.chat-reset span{display:none}.chat-reset{width:40px;padding:0;justify-content:center}}
+.ai-panel:not(.wide) .chat-top .who > div{display:none}
+.ai-panel:not(.wide) .chat-top .who{flex:none}
+.ai-panel:not(.wide) .seg{margin-right:auto}
+
 </style>
 </head>
 <body>
@@ -749,10 +817,10 @@ const COURSE = [
   quiz: 'https://share.gemini.google/8ABJ7MDpMPhV',
   cover: 'u.cover1',
   units: [
-    { title: 'Me and my world', lessons: ['alphabet','pronouns','ipa','adjectives','nationalities','wh-questions','professions'] },
+    { title: 'Me and my world', lessons: ['alphabet','pronouns','adjectives','nationalities','wh-questions','professions'] },
     { title: 'What I have', lessons: ['have-has','there-is-there-are','family','possessions','personal-information'] },
     { title: 'Places and routines', lessons: ['prepositions-of-place','home','places-in-town','simple-present','daily-routines','simple-past','can-cant','imperatives'] },
-    { title: 'How much and right now', lessons: ['countable-uncountable','quantifiers','present-continuous','past-time-expressions-1'] }
+    { title: 'How much and right now', lessons: ['countable-uncountable','some-any','quantifiers','present-continuous','past-time-expressions-1'] }
   ],
   check: [
     { q: 'She ___ long hair.', o: ['have','has','is'], a: 1 },
@@ -819,13 +887,13 @@ const COURSE = [
 const LESSONS = {
 
 /* ---------- PHASE 1 · UNIT 1 ---------- */
-'alphabet': { title: 'The English alphabet', ipa: '/ˈæl.fə.bet/', body: `
+'alphabet': { title: 'The English alphabet', body: `
 p The English alphabet has 26 letters, from A to Z. Each letter has a name and can represent one or more sounds, called phonemes. Learning the alphabet and its sounds helps you improve your pronunciation, spelling, reading and speaking.
 ## Tap a letter to hear its name
 letters
 img m1.0 | The 26 letters of the English alphabet with their sounds
 `},
-'pronouns': { title: 'Personal pronouns', ipa: '/ˈprəʊ.naʊnz/', body: `
+'pronouns': { title: 'Personal pronouns', body: `
 p Pronouns replace nouns. We use them to talk about people and things that we already mentioned. They show person (first, second, third), number (one or more) and gender.
 t Person | Singular | Plural
 r First | I | we
@@ -836,13 +904,7 @@ img m1.1 | The personal pronouns: I, you, he, she, it, we, they
 img m1.2 | The verb to be with each pronoun: I am, you are, he is
 video 15Y3kXVwCDgn7zWC-gpP_dnTn7Meb01sj | Video: personal pronouns
 `},
-'ipa': { title: 'The International Phonetic Alphabet (IPA)', ipa: '/ˌaɪ.piːˈeɪ/', body: `
-p The International Phonetic Alphabet is a system of symbols that shows how words are pronounced. Dictionaries use it next to every word, so once you can read it, you can pronounce any new word.
-p Listen to the pronunciation of each phonetic sound for vowels and consonants.
-img m1.3 | IPA chart of English vowel and consonant sounds
-audio 1AMCyvixgx3P6QshY6V5_3p1B9xL8eiB4 | Audio: the sounds of the IPA
-`},
-'adjectives': { title: 'Adjectives', ipa: '/ˈædʒ.ek.tɪvz/', body: `
+'adjectives': { title: 'Adjectives', body: `
 p Adjectives are words that describe a noun or a pronoun.
 ## Positive words
 d beautiful | very nice to look at
@@ -850,13 +912,13 @@ d nice | pleasant and good
 d great | very good
 d cool | modern and popular
 d clean | simple, with not too many things
-d bright | with a lot of light or colour
-d colorful | with many different colours
+d bright | with a lot of light or color
+d colorful | with many different colors
 d new | not old
 ## Negative words
 d bad | not good
 d old | from a long time ago
-d dark | with no light; black or grey
+d dark | with no light; black or gray
 d boring | not interesting
 d blurry | not clear; hard to see
 ## Easy examples
@@ -864,7 +926,7 @@ d blurry | not clear; hard to see
 - I want a new cover image.
 - The photo is too dark.
 `},
-'nationalities': { title: 'Countries and nationalities', ipa: '/ˌnæʃ.əˈnæl.ə.tiz/', body: `
+'nationalities': { title: 'Countries and nationalities', body: `
 p Let's practice countries and nationalities with a short text about El Salvador.
 img m1.4 | Countries, flags and nationalities
 ## Interesting facts about El Salvador
@@ -876,7 +938,7 @@ img m1.4 | Countries, flags and nationalities
 ## Say where you are from
 - I am from El Salvador. I am Salvadoran.
 `},
-'wh-questions': { title: 'Wh- questions', ipa: '/ˈdʌb.əl.juː eɪtʃ ˈkwes.tʃənz/', body: `
+'wh-questions': { title: 'Wh- questions', body: `
 p Wh- questions ask for information. The answer is never just yes or no.
 d what | asks for information about something
 q What is your name? | My name is Anna.
@@ -897,7 +959,7 @@ q Whose pencil is this? | It is mine.
 d how | asks about the way or the process
 q How did you get my number? | I asked your sister for it.
 `},
-'professions': { title: 'Professions', ipa: '/prəˈfeʃ.ənz/', body: `
+'professions': { title: 'Professions', body: `
 p Let's learn some professions! Tap a word to hear it.
 w architect, botanist, chef, astronaut, firefighter, violinist, marine biologist, airline pilot, software developer, landscape painter, pediatrician, construction engineer
 img m1.5 | Illustrations of twelve professions
@@ -907,7 +969,7 @@ img m1.5 | Illustrations of twelve professions
 `},
 
 /* ---------- PHASE 1 · UNIT 2 ---------- */
-'have-has': { title: 'Have and has', ipa: '/hæv ənd hæz/', body: `
+'have-has': { title: 'Have and has', body: `
 p Have and has express possession, and they also form part of other verb phrases. Use have with I, you, we and they. Use has with he, she and it.
 f I / you / we / they + have
 f he / she / it + has
@@ -919,7 +981,7 @@ c u.hh_bike | He has a bike.
 c u.hh_hair | She has long hair.
 c u.hh_tail | It has a tail.
 `},
-'there-is-there-are': { title: 'There is and there are', ipa: '/ðeər ɪz, ðeər ɑːr/', body: `
+'there-is-there-are': { title: 'There is and there are', body: `
 p Use there is with singular or uncountable nouns, and there are with plural nouns. For example: There is a park near my house (singular). There are three chairs in the kitchen (plural).
 img m1.13 | There is and there are with examples
 ## There is
@@ -933,7 +995,7 @@ p Negative form
 - There isn't a good reason to wait.
 p Questions
 - Is there a bathroom here?
-- Is there a bus to the city centre?
+- Is there a bus to the city center?
 ## There are
 - There are two dogs outside.
 - There are many people at the park.
@@ -947,7 +1009,7 @@ p Questions
 - Are there good restaurants nearby?
 n Milk is uncountable, so we say there is milk, not there are milk.
 `},
-'family': { title: 'Family', ipa: '/ˈfæm.əl.i/', body: `
+'family': { title: 'Family', body: `
 p A family is a group of people united by marriage, blood or adoption. They form a single household and interact with each other as spouses, parents, children and siblings.
 img u.family | A family having dinner together
 ## Examples
@@ -971,7 +1033,7 @@ p My family. My family is small. I live with my mother, father and sister. My mo
 p My parents. My parents are very caring. My mother likes to read books. My father likes to play soccer. They help me learn new things. I love my parents very much.
 p A big family. I have a big family. I live with my parents, two brothers and my grandmother. On Sundays, we visit my aunts, uncles and cousins. We eat together and talk. I enjoy spending time with my family.
 `},
-'possessions': { title: 'Possessions', ipa: '/pəˈzeʃ.ənz/', body: `
+'possessions': { title: 'Possessions', body: `
 p Possessions are the things that you own: your personal belongings.
 img m1.16 | Everyday personal possessions
 ## Personal possessions
@@ -994,13 +1056,13 @@ d chair and table | Sit on the chair at the table.
 d clock | Look at the clock; it is late.
 d mirror | She looks in the mirror.
 ## Grammar practice
-p To talk about possessions, A1 learners practise with have / has and the verb to be (is / are).
+p To talk about possessions, A1 learners practice with have / has and the verb to be (is / are).
 - I have a new backpack.
 - She has a red pen.
 q Do you have a car? | Yes, I do. / No, I don't.
 q Whose pen is this? | It is mine. / It is John's.
 `},
-'personal-information': { title: 'Personal information', ipa: '/ˈpɜː.sən.əl ˌɪn.fəˈmeɪ.ʃən/', body: `
+'personal-information': { title: 'Personal information', body: `
 p Essential questions and answers to introduce yourself.
 t Topic | Question | Example answer
 r Name | What is your name? What is your surname? | My name is Anna. My surname is Smith.
@@ -1012,7 +1074,7 @@ r Hobbies | What are your hobbies? What do you like doing? | My hobbies are read
 `},
 
 /* ---------- PHASE 1 · UNIT 3 ---------- */
-'prepositions-of-place': { title: 'Prepositions of place', ipa: '/ˌprep.əˈzɪʃ.ənz əv pleɪs/', body: `
+'prepositions-of-place': { title: 'Prepositions of place', body: `
 p Prepositions of place show where someone or something is located.
 img m1.17 | Prepositions of place shown with a box and a ball
 t Preposition | Use | Example
@@ -1027,8 +1089,8 @@ r behind | at the back of something | The car is parked behind the gate.
 r in front of | facing the front of something | The dog is sitting in front of the door.
 r near / close to | at a short distance | The park is near the school.
 `},
-'home': { title: 'Home', ipa: '/həʊm/', body: `
-p Let's practise the vocabulary for each room of the house. Listen to the audio and repeat each word.
+'home': { title: 'Home', body: `
+p Let's practice the vocabulary for each room of the house. Listen to the audio and repeat each word.
 ## Kitchen
 img m1.18 | Kitchen vocabulary
 audio 1KOq2UUJ5u1ZhFc3miYLkngk_IyPHXdIE | Audio: kitchen vocabulary
@@ -1040,14 +1102,14 @@ img m1.20 | Bedroom vocabulary
 ## Bathroom
 img m1.21 | Bathroom vocabulary
 `},
-'places-in-town': { title: 'Places in town', ipa: '/ˈpleɪ.sɪz ɪn taʊn/', body: `
+'places-in-town': { title: 'Places in town', body: `
 p Learn the names of the places you visit in your town or city.
 img m1.22 | A town map with its main places
-w school, library, fire station, police station, hospital, supermarket, bank, post office, train station, park, cinema, gym and leisure centre
+w school, library, fire station, police station, hospital, supermarket, bank, post office, train station, park, movie theater, gym and recreation center
 - The library is next to the school.
 - There is a bank near the park.
 `},
-'simple-present': { title: 'The simple present', ipa: '/ˈsɪm.pəl ˈprez.ənt/', body: `
+'simple-present': { title: 'The simple present', body: `
 p We use the simple present to talk about habits, routines, facts and things that happen regularly.
 ## Affirmative
 f Subject + verb + complement
@@ -1092,7 +1154,7 @@ f Will + subject + base verb + complement?
 - Will they win the match tomorrow?
 n You will study will in depth in Module 3.
 `},
-'daily-routines': { title: 'Daily routines', ipa: '/ˈdeɪ.li ruːˈtiːnz/', body: `
+'daily-routines': { title: 'Daily routines', body: `
 p A routine is what you do every day. Learn the actions for each part of the day.
 ## Morning routine
 d wake up / get up | to stop sleeping; to get out of bed
@@ -1143,7 +1205,7 @@ d urban gardening | I have a small urban garden on my balcony. I grow fresh vege
 d specialty coffee brewing | We love specialty coffee brewing. We make delicious coffee every morning.
 d board gaming | On Sundays, I play board games with my friends. It is a lot of fun.
 `},
-'simple-past': { title: 'The simple past', ipa: '/ˈsɪm.pəl pɑːst/', body: `
+'simple-past': { title: 'The simple past', body: `
 p We use the simple past for actions that started and finished in the past.
 ## Affirmative
 f Subject + verb in the past + complement
@@ -1164,7 +1226,7 @@ f Did + subject + base verb + complement?
 - Did they buy a new house?
 - Did he watch the movie last night?
 `},
-'can-cant': { title: 'Can and can’t', ipa: '/kæn, kɑːnt/', body: `
+'can-cant': { title: 'Can and can’t', body: `
 video 1YUi8GmqJz-9Nexv3cN-YbnkW-QxPujlu | Video: modern hobbies with can and can't
 p The modal verb can has the same form for all subjects: I, you, he, she, it, we and they. After can and can't, we use the base form of the verb, without to and without -s.
 p We use can for abilities and possibilities, and can't when someone does not have an ability or something is not possible. They help us describe our skills, ask for help and explain what we can do.
@@ -1216,7 +1278,7 @@ w swim, cook, dance, drive, sing, draw, play an instrument
 audio 18kr81VHK50NNUxdhYm6FG9JHDCR9IOXr | Audio: can and can't
 n Can = you are able to do something. Can't = you are not able to do something.
 `},
-'imperatives': { title: 'Imperatives', ipa: '/ɪmˈper.ə.tɪvz/', body: `
+'imperatives': { title: 'Imperatives', body: `
 p We use the imperative to tell someone directly to do, or not to do, something. Imperatives give instructions, directions, commands or suggestions. They are common in classrooms, university activities and everyday situations.
 video 1jKQ3nd-G6PK_MI91BKRD3cQAT6kdnFWj | Video: imperatives
 ## Affirmative: the base form of the verb
@@ -1243,13 +1305,13 @@ r Turn off the lights before leaving. | Don't interrupt your teacher during the 
 r Help your little brother with his homework. | Don't forget to bring your English dictionary.
 r Take your notebook to the classroom. | Don't leave your belongings on the floor.
 r Wash your hands before preparing food. | Don't spend too much time playing video games.
-r Practise English for twenty minutes every day. | Don't cross the street without looking both ways.
+r Practice English for twenty minutes every day. | Don't cross the street without looking both ways.
 r Put your school supplies inside your backpack. | Don't play in the classroom.
 n Imperatives = orders, instructions or directions.
 `},
 
 /* ---------- PHASE 1 · UNIT 4 ---------- */
-'countable-uncountable': { title: 'Countable and uncountable nouns, some and any', ipa: '/ˈkaʊn.tə.bəl, ʌnˈkaʊn.tə.bəl/', body: `
+'countable-uncountable': { title: 'Countable and uncountable nouns', body: `
 ## Countable nouns
 p Countable nouns are things we can count one by one. They have a singular and a plural form. Use a or an with singular countable nouns, and numbers or quantifiers with plural countable nouns.
 img m1.33 | A basket of apples: apples are countable
@@ -1288,7 +1350,9 @@ r cookie, cookies | sugar
 r bottle, bottles | bread
 r — | cheese, money, coffee
 n Countable nouns: you can count them (one, two, three…). Uncountable nouns: we do not usually count them one by one.
-## Some and any
+audio 1-9v7kDdaPutsPvGFx4DpX8qRyfZ4Cd3h | Audio: countable nouns
+`},
+'some-any': { title: 'Some and any', body: `
 p We usually use some in affirmative sentences and any in negative sentences and questions.
 img m1.35 | Some and any in affirmative, negative and question sentences
 p Some: affirmative
@@ -1312,9 +1376,8 @@ p Exception: we often use some to offer or to ask for something politely.
 - Would you like some coffee?
 - Can I have some water, please?
 - Could we have some information about the course?
-audio 1-9v7kDdaPutsPvGFx4DpX8qRyfZ4Cd3h | Audio: countable nouns
 `},
-'quantifiers': { title: 'Quantifiers: much, many, a lot of, a few, a little', ipa: '/ˈkwɒn.tɪ.faɪ.ərz/', body: `
+'quantifiers': { title: 'Quantifiers: much, many, a lot of, a few, a little', body: `
 p Quantifiers are words that show the quantity or amount of people, objects, animals, food, drinks or other things. They tell how much or how many of something we have, need, want or see, without exact numbers.
 - I have many books.
 - She drinks a lot of water.
@@ -1392,7 +1455,7 @@ img m1.41 | Summary of quantifiers in English
 n First decide if the noun is countable or uncountable. Then decide if you mean a large amount, a small but sufficient amount, or an insufficient amount.
 audio 1ay8ztHi2JJQjFgHNAaIIsvaK3pNKtRnn | Audio: quantifiers
 `},
-'present-continuous': { title: 'The present continuous', ipa: '/ˈprez.ənt kənˈtɪn.ju.əs/', body: `
+'present-continuous': { title: 'The present continuous', body: `
 p We use the present continuous for actions that are happening now or around now, and for temporary situations. It is formed with am, is or are and the main verb with -ing.
 f Affirmative: subject + am / is / are + verb-ing
 f Negative: subject + am not / isn't / aren't + verb-ing
@@ -1431,7 +1494,7 @@ w T-shirt, jeans, sneakers, dress, skirt, jacket, shirt, shorts, sweater, shoes
 ## Current activities
 w eating, cooking, studying, reading, writing, sleeping, walking, running, swimming, dancing, singing, watching TV, listening to music, talking on the phone, playing video games, doing homework, cleaning the house, taking a shower, shopping
 `},
-'past-time-expressions-1': { title: 'The simple past and time expressions', ipa: '/taɪm ɪkˈspreʃ.ənz/', body: `
+'past-time-expressions-1': { title: 'The simple past and time expressions', body: `
 p We use the simple past for actions or events that started and finished in the past: yesterday, last weekend, your last vacation. Regular verbs add -ed. Irregular verbs have their own past forms, and you need to learn them.
 f Affirmative: subject + past form of the verb
 f Negative: subject + didn't + base verb
@@ -1444,7 +1507,7 @@ f Question: Did + subject + base verb?
 p In negative sentences the verb returns to its base form, because didn't already shows the past.
 - I didn't visit my friend yesterday.
 - She didn't watch television last night.
-- We didn't go to the cinema.
+- We didn't go to the movies.
 - He didn't eat breakfast this morning.
 p In questions, use did, then the subject, then the base form.
 - Did you study last night?
@@ -1504,7 +1567,7 @@ w T-shirt, shirt, blouse, pants, jeans, shorts, skirt, dress, jacket, coat, swea
 `},
 
 /* ---------- PHASE 2 ---------- */
-'past-simple': { title: 'Past simple: regular and irregular verbs', ipa: '/pɑːst ˈsɪm.pəl/', body: `
+'past-simple': { title: 'Past simple: regular and irregular verbs', body: `
 img p2.1 | Past simple: regular and irregular verbs
 p Grammar: the past simple in affirmative, negative and question forms. Vocabulary: past time expressions, life events, travel and last weekend.
 p We use the past simple for actions that started and finished in the past.
@@ -1551,7 +1614,7 @@ f Did + subject + base verb?
 - Did she visit her family?
 - Did they play soccer?
 `},
-'past-time-expressions': { title: 'Past time expressions', ipa: '/pɑːst taɪm ɪkˈspreʃ.ənz/', body: `
+'past-time-expressions': { title: 'Past time expressions', body: `
 p These expressions tell us when something happened in the past. They usually go at the end of the sentence.
 img p2.2 | Past time expressions with examples
 w yesterday, last night, last weekend, last week, last month, two days ago, three years ago, in 2020
@@ -1559,7 +1622,7 @@ w yesterday, last night, last weekend, last week, last month, two days ago, thre
 - We moved to Santa Tecla three years ago.
 - She started university in 2020.
 `},
-'past-continuous': { title: 'Past continuous vs past simple', ipa: '/pɑːst kənˈtɪn.ju.əs/', body: `
+'past-continuous': { title: 'Past continuous vs past simple', body: `
 video 1JI0aNcsovIHm7dVZRVizJsuqD0VN62Nh | Video: past continuous vs past simple
 img p2.3 | Past continuous vs past simple
 p Grammar: the past continuous and the past simple with when and while. Vocabulary: interruptions, accidents and telling simple stories.
@@ -1587,7 +1650,7 @@ f while + the action in progress (past continuous)
 - I was walking home when it started to rain.
 n Was walking is the past continuous. Started is the past simple.
 `},
-'comparatives': { title: 'Comparative and superlative adjectives', ipa: '/kəmˈpær.ə.tɪv, suːˈpɜː.lə.tɪv/', body: `
+'comparatives': { title: 'Comparative and superlative adjectives', body: `
 video 1lEDg9o-tKFwBMZDdHPZFJJrOXuJasrlB | Video: comparatives and superlatives
 img p2.5 | Comparative and superlative adjectives
 p Use comparatives to compare two things and superlatives to compare three or more. Forms: -er, -est, more, most and irregular forms. Use them to compare places, cities, products, the weather and personalities.
@@ -1614,7 +1677,7 @@ r good | better | the best
 r bad | worse | the worst
 r far | farther / further | the farthest / the furthest
 `},
-'modal-verbs': { title: 'Modal verbs and advice', ipa: '/ˈməʊ.dəl vɜːbz/', body: `
+'modal-verbs': { title: 'Modal verbs and advice', body: `
 video 1bUXvyQ3SXaqrY69Dvu9mvoPAdmrEn3P- | Video: modal verbs and advice
 img p2.8 | Modal verbs: must, should, have to
 p Grammar: must, mustn't, should, shouldn't, have to and don't have to.
@@ -1654,7 +1717,7 @@ img p2.9 | Summary of modal verbs
 `},
 
 /* ---------- PHASE 3 ---------- */
-'going-to': { title: 'The future with be going to', ipa: '/ˈɡəʊ.ɪŋ tuː/', body: `
+'going-to': { title: 'The future with be going to', body: `
 p In this lesson you will talk about future activities and plans using be going to.
 p We use be going to for plans we already decided and for predictions based on what we can see now.
 f Subject + am / is / are + going to + verb + complement
@@ -1690,14 +1753,14 @@ f Am / Is / Are + subject + going to + verb + complement?
 - Are we going to buy a house next month?
 - Are they going to take a test tomorrow?
 `},
-'present-continuous-future': { title: 'The present continuous for future plans', ipa: '/ˈprez.ənt kənˈtɪn.ju.əs/', body: `
+'present-continuous-future': { title: 'The present continuous for future plans', body: `
 p We use the present continuous for future plans that are already organized or agreed, with a date, a time or a place. It is also used for temporary situations.
 d temporary situations | situations that last only for a short time
 d fixed future plans | events that are already organized or scheduled
 f Subject + am / is / are + verb-ing + complement + time expression
 video 1tBiJt5ypZyfzj4pWrdya6Ld0Lz5fSSUn | Video: the present continuous for the future
 ## Vocabulary
-p Learn these words and practise their pronunciation.
+p Learn these words and practice their pronunciation.
 c p3.8 | these days
 c p3.9 | currently
 c p3.10 | next week
@@ -1713,11 +1776,11 @@ c p3.12 | tomorrow
 - We are not traveling next week.
 n Be going to shows an intention. The present continuous shows an arrangement that is already certain.
 `},
-'will': { title: 'The future with will', ipa: '/wɪl/', body: `
+'will': { title: 'The future with will', body: `
 p In this lesson you will talk about the future using will. We use it for predictions, quick decisions, offers and promises.
 f Subject + will + verb + complement
 ## Vocabulary
-p Practise the pronunciation of each expression, then use it in writing and speaking. You can also practise with the AI assistant.
+p Practice the pronunciation of each expression, then use it in writing and speaking. You can also practice with the AI assistant.
 c p3.15 | tomorrow
 c p3.16 | these days
 c p3.17 | next week
@@ -1760,7 +1823,7 @@ f Will + subject + verb + complement?
 - Will we go to the beach next week?
 - Will they play soccer on Sunday?
 `},
-'present-perfect': { title: 'The present perfect', ipa: '/ˈprez.ənt ˈpɜː.fɪkt/', body: `
+'present-perfect': { title: 'The present perfect', body: `
 p We use the present perfect for past actions connected to the present, for life experiences, for actions that started in the past and continue now, and for recent actions when the exact time is not important.
 f Subject + have / has + past participle + complement
 video 1XEtDpuxRjRMcuwpO8SeTL0ZwfTeso6-p | Video: the present perfect
@@ -1789,7 +1852,7 @@ f Have / Has + subject + past participle + complement?
 `},
 
 /* ---------- PHASE 4 ---------- */
-'first-conditional': { title: 'The first conditional', ipa: '/fɜːst kənˈdɪʃ.ən.əl/', body: `
+'first-conditional': { title: 'The first conditional', body: `
 p Use conditionals for real possibilities, plans, cause and effect, and warnings. A conditional sentence states a condition and the result that happens if the condition is true. It has two parts: the if clause, with the condition, and the main clause, with the result.
 p The first conditional talks about a possible future situation and its likely result.
 f If + present simple (condition), will + verb (result)
@@ -1813,7 +1876,7 @@ d on time | at the right time
 d leave | to go away from a place
 video 1zRbH8BAKFQ5IxBXKsj3bgyLJK44TMoU4 | Video: the first conditional
 `},
-'verb-patterns': { title: 'Verb patterns: infinitives and gerunds', ipa: '/ˈdʒer.ənd/', body: `
+'verb-patterns': { title: 'Verb patterns: infinitives and gerunds', body: `
 p Use verb patterns to talk about personal preferences, ambitions, career goals and hobbies. In this lesson you will learn the difference between verb + infinitive and verb + -ing, when to use each one and the exceptions.
 video 1bmSkD2phvx40CV8ecTSqF84hw0qbfTAk | Video: infinitives and verb patterns
 ## What are infinitive and -ing patterns?
@@ -1842,7 +1905,7 @@ c u.v_dance | I love dancing during aerobics sessions.
 - Do you prefer walking or watching TV?
 - I prefer to play the guitar in my free time.
 `},
-'relative-clauses': { title: 'Relative clauses', ipa: '/ˈrel.ə.tɪv ˈklɔː.zɪz/', body: `
+'relative-clauses': { title: 'Relative clauses', body: `
 p Relative clauses define people, objects and places. They will improve your writing and your communication.
 p A relative clause is a type of subordinate clause. It modifies a noun and gives essential information that identifies the person or thing we are talking about.
 video 1tZDi9qr1_i5OZucsuWPimBefmiNWkBRJ | Video: relative clauses
@@ -1869,7 +1932,7 @@ c p4.21 | This is the store which sells suits.
 - The woman who called the police lives next door.
 n Who, which and where are also question words: Who called the police? Which size would you like? Where is the station?
 `},
-'passive-voice': { title: 'The passive voice', ipa: '/ˈpæs.ɪv vɔɪs/', body: `
+'passive-voice': { title: 'The passive voice', body: `
 p The passive voice helps you express ideas when the action is more important than the person who does it. The object of the active sentence becomes the subject.
 ## Present simple passive
 p Formed with am / is / are + past participle. It moves the focus from who does the action to what happens.
@@ -1901,6 +1964,159 @@ const ABOUT = {
   leader: { name: 'Joel Contreras', text: 'Joel leads the team. He cares about the team, keeps track of the work, gives constructive feedback and acts for the benefit of the team and the project.' },
   photoCredits: ["afrarpics", "alexanderbagno", "alipzn", "anthonydelanoix", "bondibarrister", "cg", "daveballew", "dmjdenise", "dncerullo", "erothermel", "frostroomhead", "ionelaaaaa", "jeshoots", "jeswinthomas", "kobbymendez", "lauracathleen", "m15ky", "mateusz_feliksik", "mimithian", "nate_dumlao", "nci", "nguyendhn", "paulinel", "rani_george532", "ritamalcok", "silverkblack", "taypaigey"],
   team: 'The team is a small group of members of different ages, brought together by one purpose: an educational project that helps the education system.'
+};
+
+/* Per-lesson extras: a simple "about" line for the Instructions box, and three evaluation questions.
+   o = options, a = index of the right option. */
+const EXTRA = {
+'alphabet': { about: 'English has 26 letters, from A to Z.', ev: [
+  { q: 'How many letters are in the English alphabet?', o: ['24','26','28'], a: 1 },
+  { q: 'Which letter comes after C?', o: ['B','D','E'], a: 1 },
+  { q: 'Which word starts with the letter G?', o: ['house','girl','jacket'], a: 1 } ]},
+'pronouns': { about: 'Pronouns are short words like I, you, he and she. We use them in place of names.', ev: [
+  { q: 'Maria is my friend. ___ is from El Salvador.', o: ['He','She','It'], a: 1 },
+  { q: 'Carlos and I are students. ___ study English.', o: ['They','We','You'], a: 1 },
+  { q: 'My phone is new. ___ is black.', o: ['It','He','They'], a: 0 } ]},
+'adjectives': { about: 'Adjectives are words that describe people and things: big, new, beautiful.', ev: [
+  { q: 'Which word is an adjective?', o: ['run','beautiful','table'], a: 1 },
+  { q: 'The photo is not clear. It is ___.', o: ['bright','blurry','new'], a: 1 },
+  { q: 'Choose the correct sentence.', o: ['I have a car new.','I have a new car.','I have new a car.'], a: 1 } ]},
+'nationalities': { about: 'Learn countries and nationalities: El Salvador, Salvadoran.', ev: [
+  { q: 'I am from El Salvador. I am ___.', o: ['Salvador','Salvadoran','El Salvadoran'], a: 1 },
+  { q: 'She is from Mexico. She is ___.', o: ['Mexico','Mexican','Mexicans'], a: 1 },
+  { q: 'He is from Japan. He is ___.', o: ['Japan','Japanese','Japanes'], a: 1 } ]},
+'wh-questions': { about: 'Wh- questions start with what, where, when, who, why or how. The answer is information, not yes or no.', ev: [
+  { q: '___ is your name?', o: ['Where','What','When'], a: 1 },
+  { q: '___ do you live? — In San Salvador.', o: ['Where','Who','Why'], a: 0 },
+  { q: '___ is your birthday? — In May.', o: ['Who','When','Where'], a: 1 } ]},
+'professions': { about: 'Learn the names of jobs: teacher, doctor, nurse.', ev: [
+  { q: 'A person who helps sick people in a hospital is a ___.', o: ['nurse','chef','pilot'], a: 0 },
+  { q: 'She teaches English. She is a ___.', o: ['doctor','teacher','driver'], a: 1 },
+  { q: 'He is ___ engineer.', o: ['a','an','the'], a: 1 } ]},
+'have-has': { about: 'Use have with I, you, we and they. Use has with he, she and it.', ev: [
+  { q: 'She ___ two brothers.', o: ['have','has','is'], a: 1 },
+  { q: 'We ___ a big house.', o: ['has','have','are'], a: 1 },
+  { q: '___ he have a car?', o: ['Do','Does','Is'], a: 1 } ]},
+'there-is-there-are': { about: 'Use there is for one thing. Use there are for two or more things.', ev: [
+  { q: 'There ___ a park near my house.', o: ['is','are','am'], a: 0 },
+  { q: 'There ___ three chairs in the kitchen.', o: ['is','are','be'], a: 1 },
+  { q: '___ there any milk in the fridge?', o: ['Are','Is','Do'], a: 1 } ]},
+'family': { about: 'Learn the words for your family: mother, father, brother, sister.', ev: [
+  { q: 'My mother’s mother is my ___.', o: ['aunt','grandmother','sister'], a: 1 },
+  { q: 'My father’s brother is my ___.', o: ['uncle','cousin','nephew'], a: 0 },
+  { q: 'My uncle’s son is my ___.', o: ['brother','cousin','grandson'], a: 1 } ]},
+'possessions': { about: 'Possessions are the things you have: a phone, a bag, a book.', ev: [
+  { q: 'This is ___ bag. (I)', o: ['me','my','mine'], a: 1 },
+  { q: 'Is this your pen? Yes, it’s ___.', o: ['my','mine','me'], a: 1 },
+  { q: 'Which one is a school object?', o: ['pillow','eraser','fork'], a: 1 } ]},
+'personal-information': { about: 'Learn the questions and answers to introduce yourself.', ev: [
+  { q: 'What’s your name?', o: ['I’m 20.','My name is Ana.','I’m from Santa Tecla.'], a: 1 },
+  { q: 'How old are you?', o: ['I am 20 years old.','I have 20 years.','I am 20 years.'], a: 0 },
+  { q: 'Where are you from?', o: ['I’m a student.','I’m from El Salvador.','I’m fine.'], a: 1 } ]},
+'prepositions-of-place': { about: 'Prepositions of place say where something is: in, on, under, next to.', ev: [
+  { q: 'The cat is below the table. The cat is ___ the table.', o: ['on','under','in'], a: 1 },
+  { q: 'The milk is inside the fridge. The milk is ___ the fridge.', o: ['in','on','next to'], a: 0 },
+  { q: 'The bank is ___ the school and the park.', o: ['between','under','in'], a: 0 } ]},
+'home': { about: 'Learn the names of the rooms and things in a house.', ev: [
+  { q: 'You sleep in the ___.', o: ['kitchen','bedroom','garage'], a: 1 },
+  { q: 'You cook in the ___.', o: ['bathroom','kitchen','bedroom'], a: 1 },
+  { q: 'You take a shower in the ___.', o: ['living room','bathroom','kitchen'], a: 1 } ]},
+'places-in-town': { about: 'Learn the names of places in your town: bank, park, school.', ev: [
+  { q: 'You borrow books at the ___.', o: ['bank','library','gym'], a: 1 },
+  { q: 'You buy food at the ___.', o: ['supermarket','hospital','police station'], a: 0 },
+  { q: 'You take a train at the ___.', o: ['train station','fire station','park'], a: 0 } ]},
+'simple-present': { about: 'Use the simple present for things you do every day and for facts.', ev: [
+  { q: 'She ___ to school every day.', o: ['walk','walks','walking'], a: 1 },
+  { q: 'I ___ like coffee.', o: ['doesn’t','don’t','not'], a: 1 },
+  { q: '___ you speak English?', o: ['Does','Do','Are'], a: 1 } ]},
+'daily-routines': { about: 'A routine is what you do every day: I wake up, I have breakfast.', ev: [
+  { q: 'In the morning, I ___ up at 6:00.', o: ['wake','sleep','go'], a: 0 },
+  { q: 'She ___ breakfast at 7:00.', o: ['has','have','do'], a: 0 },
+  { q: 'I ___ my teeth before bed.', o: ['wash','brush','take'], a: 1 } ]},
+'simple-past': { about: 'Use the simple past for actions that finished in the past: I visited my friend yesterday.', ev: [
+  { q: 'I ___ my grandmother yesterday.', o: ['visit','visited','visiting'], a: 1 },
+  { q: 'They ___ to the beach last weekend.', o: ['go','went','goed'], a: 1 },
+  { q: 'Did you ___ the movie?', o: ['like','liked','likes'], a: 0 } ]},
+'can-cant': { about: 'Use can for things you are able to do. Use can’t for things you are not able to do.', ev: [
+  { q: 'She ___ swim very well.', o: ['can','cans','can to'], a: 0 },
+  { q: 'I can’t ___ the guitar.', o: ['plays','play','to play'], a: 1 },
+  { q: '___ you help me, please?', o: ['Can','Do','Are'], a: 0 } ]},
+'imperatives': { about: 'Use imperatives to give instructions: Open your book. Don’t run.', ev: [
+  { q: '___ your books, please.', o: ['Opens','Open','Opening'], a: 1 },
+  { q: '___ run in the hallway.', o: ['Not','Don’t','No'], a: 1 },
+  { q: 'Which sentence is an imperative?', o: ['She closes the door.','Close the door.','The door is closed.'], a: 1 } ]},
+'countable-uncountable': { about: 'You can count some nouns: one apple, two apples. You cannot count other nouns: water, rice.', ev: [
+  { q: 'Which noun is uncountable?', o: ['apple','water','egg'], a: 1 },
+  { q: 'How ___ apples do you need?', o: ['much','many','any'], a: 1 },
+  { q: 'I want a ___ of coffee.', o: ['cup','slice','loaf'], a: 0 } ]},
+'some-any': { about: 'Use some in affirmative sentences. Use any in negative sentences and questions.', ev: [
+  { q: 'I have ___ pencils.', o: ['some','any','a'], a: 0 },
+  { q: 'She doesn’t have ___ brothers.', o: ['some','any','a'], a: 1 },
+  { q: 'Would you like ___ coffee?', o: ['any','some','many'], a: 1 } ]},
+'quantifiers': { about: 'Quantifiers tell how much or how many: much, many, a lot of, a few, a little.', ev: [
+  { q: 'How ___ water do you drink?', o: ['many','much','few'], a: 1 },
+  { q: 'I have ___ friends in my class.', o: ['a lot of','much','a little'], a: 0 },
+  { q: 'There is ___ milk in the fridge. Just a small amount.', o: ['a few','a little','many'], a: 1 } ]},
+'present-continuous': { about: 'Use the present continuous for actions happening now: I am studying.', ev: [
+  { q: 'I ___ studying English right now.', o: ['am','is','are'], a: 0 },
+  { q: 'They are ___ soccer.', o: ['play','playing','plays'], a: 1 },
+  { q: 'She ___ wearing a red dress today.', o: ['are','is','am'], a: 1 } ]},
+'past-time-expressions-1': { about: 'Use the simple past with time words: yesterday, last week, two days ago.', ev: [
+  { q: 'I watched a movie ___ night.', o: ['last','ago','yesterday'], a: 0 },
+  { q: 'She called me two days ___.', o: ['last','ago','before'], a: 1 },
+  { q: 'We ___ pizza yesterday.', o: ['eat','ate','eated'], a: 1 } ]},
+'past-simple': { about: 'Learn regular verbs (play, played) and irregular verbs (go, went).', ev: [
+  { q: 'He ___ for the exam. (study)', o: ['studyed','studied','studies'], a: 1 },
+  { q: 'We didn’t ___ TV last night.', o: ['watch','watched','watching'], a: 0 },
+  { q: 'Where ___ you go on vacation?', o: ['do','did','were'], a: 1 } ]},
+'past-time-expressions': { about: 'Time expressions say when something happened: yesterday, last night, ago.', ev: [
+  { q: 'I saw her ___ week.', o: ['last','ago','yesterday'], a: 0 },
+  { q: 'They arrived three hours ___.', o: ['last','ago','yesterday'], a: 1 },
+  { q: 'I went to the bank ___ morning.', o: ['yesterday','last','ago'], a: 0 } ]},
+'past-continuous': { about: 'Use the past continuous for an action in progress in the past: I was sleeping when the phone rang.', ev: [
+  { q: 'I ___ sleeping when the phone rang.', o: ['was','were','am'], a: 0 },
+  { q: 'They were watching TV ___ I arrived.', o: ['while','when','during'], a: 1 },
+  { q: '___ I was cooking, she was reading.', o: ['While','During','Then'], a: 0 } ]},
+'comparatives': { about: 'Compare two things with -er or more. Compare three or more with -est or most.', ev: [
+  { q: 'A car is ___ than a bike.', o: ['fast','faster','fastest'], a: 1 },
+  { q: 'This is the ___ book in the library.', o: ['old','older','oldest'], a: 2 },
+  { q: 'My test was ___ than yours.', o: ['good','better','best'], a: 1 } ]},
+'modal-verbs': { about: 'Use should to give advice. Use must and have to for rules.', ev: [
+  { q: 'You look tired. You ___ go to bed early.', o: ['should','mustn’t','don’t have to'], a: 0 },
+  { q: 'You ___ use your phone in the exam. It is not allowed.', o: ['mustn’t','should','have to'], a: 0 },
+  { q: 'Tomorrow is Sunday. I ___ go to work.', o: ['don’t have to','mustn’t','must'], a: 0 } ]},
+'going-to': { about: 'Use be going to for plans: I am going to study tonight.', ev: [
+  { q: 'I ___ going to visit my aunt.', o: ['am','is','are'], a: 0 },
+  { q: 'Look at the clouds! It’s going ___ rain.', o: ['to','for','a'], a: 0 },
+  { q: 'Are you going to ___ tonight?', o: ['study','studying','studies'], a: 0 } ]},
+'present-continuous-future': { about: 'Use the present continuous for plans with a day or a time: I am meeting Ana on Friday.', ev: [
+  { q: 'I ___ meeting Ana on Friday at 6.', o: ['am','is','are'], a: 0 },
+  { q: 'We ___ flying to Miami next week.', o: ['is','are','am'], a: 1 },
+  { q: 'Which sentence is a plan with a time?', o: ['I am eating now.','I am having dinner with my parents tonight.','I eat dinner every day.'], a: 1 } ]},
+'will': { about: 'Use will for predictions, quick decisions, offers and promises: I will help you.', ev: [
+  { q: 'I think it ___ rain tomorrow.', o: ['will','wills','is will'], a: 0 },
+  { q: 'The phone is ringing. I ___ answer it.', o: ['will','am','going'], a: 0 },
+  { q: 'She ___ come to the party. She is sick.', o: ['will','won’t','isn’t'], a: 1 } ]},
+'present-perfect': { about: 'Use the present perfect for life experiences: I have visited Mexico.', ev: [
+  { q: 'I have ___ Mexico two times.', o: ['visit','visited','visiting'], a: 1 },
+  { q: 'She ___ seen that movie.', o: ['have','has','is'], a: 1 },
+  { q: 'Have you ever ___ sushi?', o: ['eat','ate','eaten'], a: 2 } ]},
+'first-conditional': { about: 'Use the first conditional for real possibilities: If it rains, I will stay home.', ev: [
+  { q: 'If it rains, I ___ stay home.', o: ['will','would','am'], a: 0 },
+  { q: 'If you ___ hard, you will pass.', o: ['study','will study','studied'], a: 0 },
+  { q: 'If she ___ late, she will miss the bus.', o: ['is','will be','was'], a: 0 } ]},
+'verb-patterns': { about: 'Some verbs use to + verb: I want to go. Other verbs use -ing: I enjoy swimming.', ev: [
+  { q: 'I enjoy ___ in the ocean.', o: ['to swim','swimming','swim'], a: 1 },
+  { q: 'She wants ___ a doctor.', o: ['to be','being','be'], a: 0 },
+  { q: 'He decided ___ English.', o: ['studying','to study','study'], a: 1 } ]},
+'relative-clauses': { about: 'Use who for people, which for things and where for places.', ev: [
+  { q: 'The teacher ___ helps me is kind.', o: ['who','which','where'], a: 0 },
+  { q: 'This is the phone ___ I bought.', o: ['who','which','where'], a: 1 },
+  { q: 'That is the school ___ I study.', o: ['who','which','where'], a: 2 } ]},
+'passive-voice': { about: 'Use the passive when the action is more important than the person: The car was washed.', ev: [
+  { q: 'English ___ spoken in many countries.', o: ['is','are','was being'], a: 0 },
+  { q: 'The car ___ washed yesterday.', o: ['is','was','were'], a: 1 },
+  { q: 'The letters ___ written by Ana.', o: ['was','were','is'], a: 1 } ]}
 };
 
 (function(){
@@ -2030,7 +2246,7 @@ function phaseTitle(ph){ return `Module ${ph.n}: ${ph.title}`; }
 
 /* ---------- views ---------- */
 const REEL = ['u.cover1','u.hh_smile','u.v_france','u.family','u.c_time','u.v_dance'];
-const GLYPHS = ['ə','θ','ʃ','ŋ','ð','æ'];
+const IN_FRAME = (() => { try { return window.self !== window.top; } catch(e) { return true; } })();
 const SANDBOX = /claudeusercontent|claude\.ai|anthropic/i.test(location.hostname) || (window.self !== window.top && !/github\.io|netlify|pages\.dev|vercel|localhost/i.test(location.hostname));
 function viewHome(){
   const nextId = ORDER.find(id => !done.has(id)) || ORDER[0];
@@ -2038,16 +2254,27 @@ function viewHome(){
   return `
   <section class="stage wrap" aria-labelledby="hero-title">
     <div class="stage-copy">
-      <h1 id="hero-title">Your English assistant.</h1>
-      <p class="stage-lead">Ask anything about English. It explains, corrects your sentences, talks with you and knows the ${ORDER.length} lessons of this course.</p>
-      <ul class="how">
-        <li><span class="ic">${IC.talk}</span><span><strong>Pick an idea</strong> or write your own question.</span></li>
-        <li><span class="ic">${IC.vol}</span><span><strong>Tap a bold word</strong> in any answer to hear it.</span></li>
-        <li><span class="ic">${IC.mic}</span><span><strong>Press the microphone</strong> and speak in English.</span></li>
-      </ul>
-      <a class="link-arrow" href="${started ? lessonUrl(nextId) : '#course'}">${started ? 'Continue your lessons' : 'Or follow the lessons step by step'} ${I.arrow}</a>
+      <h1 id="hero-title">Your English Virtual Assistance Tool to Support the Basic English Language</h1>
+      <div class="stage-side">
+        <p class="stage-lead">Ask anything about English. It knows the ${ORDER.length} complementary lessons of this course.</p>
+        <section class="instructions" aria-labelledby="home-ins">
+          <h2 id="home-ins">Instructions</h2>
+          <ol>
+            <li>Write a question, or press a button: <strong>Pronunciation</strong>, <strong>Meaning</strong> or <strong>Grammar</strong>.</li>
+            <li>Press the <strong>microphone</strong> and speak in English.</li>
+            <li>Press <strong>Open in a new window</strong> if the microphone does not work.</li>
+          </ol>
+        </section>
+        <a class="link-arrow" href="${started ? lessonUrl(nextId) : '#course'}">${started ? 'Continue your lessons' : 'Or follow the lessons step by step'} ${I.arrow}</a>
+      </div>
     </div>
-    <div class="stage-chat" id="chat-home"></div>
+    ${ASSIST ? `<div class="old-chat" id="old-chat">
+      <div class="old-chat-bar">
+        <p>${IN_FRAME ? 'The microphone does not work inside Google Sites. Open the assistant in a new window to speak.' : 'English Assistant'}</p>
+        <button type="button" class="btn open-win" data-open-win>${I.ext} Open in a new window</button>
+      </div>
+      <iframe src="${esc(ASSIST)}/" title="English Assistant" allow="microphone; autoplay; clipboard-write" loading="eager"></iframe>
+    </div>` : ''}
   </section>
 
   <section class="section wrap path" aria-labelledby="path-title">
@@ -2064,7 +2291,7 @@ function viewHome(){
       ${[
         ['Do I need an account?','No. The assistant and the lessons are open to everyone. Your conversation and your progress are saved in this browser, on this device.'],
         ['What can I ask?','Anything about English: the meaning of a word, how to pronounce it, a grammar rule, or a sentence you want to check. You can also just talk with it.'],
-        ['How do I practise speaking?','Press the microphone, allow it when your browser asks, and speak in English. It works best in Chrome or Edge.'],
+        ['How do I practice speaking?','Press the microphone, allow it when your browser asks, and speak in English. It works best in Chrome or Edge. Inside Google Sites, press Open in a new window first.'],
         ['Can teachers use it in class?','Yes. Every lesson has its own link, so a teacher can share exactly the topic of the day.']
       ].map(([q,a]) => `<details><summary>${esc(q)} ${I.chev}</summary><p>${esc(a)}</p></details>`).join('')}
     </div>
@@ -2114,7 +2341,7 @@ function viewPhase(ph){
     <section class="unit" aria-labelledby="u${ui}">
       <h2 id="u${ui}">${u.title ? esc(u.title) : 'Lessons'}${ph.units.length > 1 ? `<span class="of">Unit ${ui+1} of ${ph.units.length} · ${u.lessons.length} lessons</span>` : `<span class="of">${u.lessons.length} lessons</span>`}</h2>
       <ol class="lesson-list">
-        ${u.lessons.map(id => { const L = LESSONS[id]; const d = done.has(id); return `<li class="${d?'done':''}"><a href="${lessonUrl(id)}"><span class="t">${esc(L.title)}</span><span class="ipa">${esc(L.ipa||'')}</span><span class="state" aria-label="${d?'Learned':'Not learned yet'}">${d?I.check:''}</span></a></li>`; }).join('')}
+        ${u.lessons.map(id => { const L = LESSONS[id]; const d = done.has(id); return `<li class="${d?'done':''}"><a href="${lessonUrl(id)}"><span class="t">${esc(L.title)}</span><span class="state" aria-label="${d?'Learned':'Not learned yet'}">${d?I.check:''}</span></a></li>`; }).join('')}
       </ol>
     </section>`).join('')}
   </div>
@@ -2133,7 +2360,7 @@ function quizBlock(ph){
         <h2 id="check-title">Check yourself.</h2>
         <p>Six quick questions about Module ${ph.n}. Choose an answer to see if it is right.</p>
         <p class="score" aria-live="polite" data-score>0 / ${ph.check.length}</p>
-        ${ph.quiz ? `<a class="link-arrow" href="${esc(ph.quiz)}" target="_blank" rel="noopener">Take the full Gemini quiz ${I.ext}</a>` : `<a class="link-arrow" href="#assistant">Practise more with the assistant ${I.arrow}</a>`}
+        ${ph.quiz ? `<a class="link-arrow" href="${esc(ph.quiz)}" target="_blank" rel="noopener">Take the full Gemini quiz ${I.ext}</a>` : `<a class="link-arrow" href="#assistant">Practice more with the assistant ${I.arrow}</a>`}
       </div>
       <ol class="qlist" data-quiz="${ph.id}">
         ${ph.check.map((q, qi) => `
@@ -2147,8 +2374,25 @@ function quizBlock(ph){
   </section>`;
 }
 
+/* the first plain paragraph of a lesson is its old introduction: the Instructions box replaces it */
+function lessonBody(L){
+  const lines = L.body.split('\n'); const k = lines.findIndex(l => l.trim());
+  if (k > -1 && lines[k].trim().startsWith('p ')) lines.splice(k, 1);
+  return lines.join('\n');
+}
+function instructions(L, X){
+  const b = L.body, st = [];
+  if (/^letters$/m.test(b)) st.push('Tap a letter to hear its name. Say it after the audio.');
+  if (/^(w|d|c|q) /m.test(b)) st.push('Tap a word or a picture to hear it. Say it after the audio.');
+  if (/^- /m.test(b)) st.push('Tap a sentence to hear it. Read it aloud.');
+  if (/^(img|c) /m.test(b)) st.push('Look at the pictures. Tap a picture to see it bigger.');
+  if (/^video /m.test(b)) st.push('Watch the video.');
+  if (/^audio /m.test(b)) st.push('Listen to the audio and repeat.');
+  st.push('Then go to Practice and Evaluation.');
+  return `<section class="instructions" aria-label="Instructions"><h3>Instructions</h3>${X ? `<p class="ins-about">${esc(X.about)}</p>` : ''}<ol>${st.slice(-5).map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>`;
+}
 function viewLesson(id){
-  const L = LESSONS[id], w = WHERE[id], ph = w.phase;
+  const L = LESSONS[id], w = WHERE[id], ph = w.phase, X = (typeof EXTRA !== 'undefined' && EXTRA[id]) || null;
   const ids = phaseLessons(ph);
   const gi = ORDER.indexOf(id);
   const prev = ORDER[gi-1], next = ORDER[gi+1];
@@ -2168,14 +2412,42 @@ function viewLesson(id){
       <p class="lesson-meta"><a href="#${ph.id}">Module ${ph.n}</a><span>Lesson ${ids.indexOf(id)+1} of ${ids.length}${unitName ? ' · ' + esc(unitName) : ''}</span></p>
       <div class="lesson-progress" aria-hidden="true"><span style="transform:scaleX(${(ids.indexOf(id)+1)/ids.length})"></span></div>
       <h1>${esc(L.title)}</h1>
-      ${L.ipa ? `<p class="word-line">${sayBtn(L.title.replace(/:.*/,''), 'Listen: ' + L.title)}<span class="ipa">${esc(L.ipa)}</span></p>` : ''}
-      ${(() => { const hs = [...L.body.matchAll(/^## (.+)$/gm)].map(m => m[1]); return hs.length >= 3 ? `<nav class="jump" aria-label="In this lesson"><span>In this lesson</span>${hs.map((h, k) => `<button type="button" class="chip" data-jump="sec-${k}">${esc(h)}</button>`).join('')}</nav>` : ''; })()}
-      <div class="body">${renderBody(L.body)}</div>
-      <section class="ai-band" aria-labelledby="ai-band-t">
-        <h2 id="ai-band-t">Practise this lesson with the assistant.</h2>
-        <p>Tap a question and the assistant answers beside the lesson.</p>
-        <div class="ai-chips">${prompts().map(p => `<button type="button" class="chip" data-ask="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+      <p class="word-line">${sayBtn(L.title.replace(/:.*/,''), 'Listen: ' + L.title)}<span>Listen to the title</span></p>
+      <nav class="parts-nav" aria-label="Lesson parts">
+        <button type="button" data-jump="part-content"><span class="num">1</span>Content</button>
+        <button type="button" data-jump="part-practice"><span class="num">2</span>Practice</button>
+        <button type="button" data-jump="part-eval"><span class="num">3</span>Evaluation</button>
+      </nav>
+      <section class="part" id="part-content" tabindex="-1" aria-labelledby="pc-t">
+        <h2 class="part-h" id="pc-t"><span class="num">1</span>Content</h2>
+        ${instructions(L, X)}
+        <div class="body">${renderBody(lessonBody(L))}</div>
       </section>
+      <section class="part" id="part-practice" tabindex="-1" aria-labelledby="pp-t">
+        <h2 class="part-h" id="pp-t"><span class="num">2</span>Practice</h2>
+        <div class="ai-band">
+          <h3>Practice this lesson with the assistant.</h3>
+          <p>Tap a question. The assistant answers next to the lesson.</p>
+          <div class="ai-chips">${prompts().map(p => `<button type="button" class="chip" data-ask="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+        </div>
+        <form class="practice-write" data-title="${esc(L.title)}">
+          <label for="pw-input">Write a sentence about <strong>${esc(L.title.replace(/:.*/,'').toLowerCase())}</strong>. The assistant checks it.</label>
+          <div class="pw-row"><textarea id="pw-input" rows="2" maxlength="300" placeholder="Write your sentence in English…"></textarea><button type="submit" class="btn">${I.chat} Check my sentence</button></div>
+        </form>
+      </section>
+      ${X ? `<section class="part check-lesson" id="part-eval" tabindex="-1" aria-labelledby="pe-t">
+        <h2 class="part-h" id="pe-t"><span class="num">3</span>Evaluation</h2>
+        <div class="eval-head"><p>Answer the ${X.ev.length} questions. Choose one answer for each question.</p><p class="score" aria-live="polite" data-score>0 / ${X.ev.length}</p></div>
+        <ol class="qlist" data-quiz="ls-${id}">
+          ${X.ev.map((q, qi) => `
+          <li class="qitem"><fieldset>
+            <legend>${esc(q.q)}</legend>
+            <div class="opts">${q.o.map((o, oi) => `<label class="opt"><input type="radio" name="ls-${id}-q${qi}" value="${oi}" data-correct="${oi===q.a}"><span>${esc(o)}</span></label>`).join('')}</div>
+            <p class="feedback" aria-live="polite"></p>
+          </fieldset></li>`).join('')}
+        </ol>
+        <p class="eval-done" data-eval-done hidden>${I.check} Great work! You answered everything right. You can mark this lesson as learned.</p>
+      </section>` : ''}
       <footer class="lesson-foot">
         ${next ? `<a class="btn big-next" href="${lessonUrl(next)}" data-finish="${id}">Got it, next lesson ${I.arrow}</a><p class="next-name">Next: ${esc(LESSONS[next].title)}${WHERE[next].phase !== ph ? ` · Module ${WHERE[next].phase.n}` : ''}</p>`
                : `<a class="btn big-next" href="#${ph.id}" data-finish="${id}">Got it, check yourself ${I.arrow}</a><p class="next-name">You reached the last lesson of the course.</p>`}
@@ -2238,7 +2510,7 @@ const IC = {
   vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
 };
 const STARTERS = [
-  { icon:'talk', t:'Talk with me', d:'A simple conversation', send:'Let’s have a simple conversation in English. Ask me an easy question.', mode:'chat' },
+  { icon:'talk', t:'Text to me', d:'A simple conversation', send:'Let’s have a simple conversation in English. Ask me an easy question.', mode:'chat' },
   { icon:'ear',  t:'Pronounce a word', d:'Hear how it sounds', fill:'How do I pronounce “”?', caret:-2 },
   { icon:'book', t:'What does it mean?', d:'Words and phrases', fill:'What does “” mean?', caret:-7 },
   { icon:'pen',  t:'Fix my sentence', d:'Write it, I correct it', fill:'Correct this sentence: ' },
@@ -2253,7 +2525,7 @@ let SID = ''; try { SID = localStorage.getItem('basic-english:sid') || ''; if (!
 
 function apiContext(){
   const base = 'COURSE CONTEXT — Basic English (A1–A2) for English majors at Universidad Tecnológica de El Salvador. Always answer in English only, never in Spanish, with short, simple and friendly sentences.';
-  if (!CTX.phase) return base + ' The student is on the home page: greet them and help them start practising.';
+  if (!CTX.phase) return base + ' The student is on the home page: greet them and help them start practicing.';
   const ph = CTX.phase;
   let c = `${base} The student is studying Module ${ph.n}: ${ph.title}. Topics: ${phaseLessons(ph).map(id => LESSONS[id].title).join('; ')}.`;
   if (CTX.lesson){ const L = LESSONS[CTX.lesson]; const p = (L.body.match(/^p (.+)$/m) || [])[1] || ''; c += ` Current lesson: “${L.title}”. ${p}`; }
@@ -2303,7 +2575,8 @@ chatEl.innerHTML = `
       <button type="button" role="radio" data-mode="chat" aria-checked="false">Conversation</button>
     </div>
     <button type="button" class="icon-btn chat-voice" aria-pressed="false" title="Read answers aloud">${IC.vol}<span class="sr-only">Read answers aloud</span></button>
-    <button type="button" class="icon-btn chat-reset" title="New conversation">${IC.reset}<span class="sr-only">New conversation</span></button>
+    ${IN_FRAME ? `<button type="button" class="icon-btn chat-win" data-open-win title="Open in a new window">${I.ext}<span class="sr-only">Open in a new window</span></button>` : ''}
+    <button type="button" class="chat-reset" title="Start a new conversation">${IC.reset}<span>New chat</span></button>
   </header>
   <div class="chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
   <div class="chat-sugg" role="group" aria-label="Suggested questions"></div>
@@ -2325,7 +2598,7 @@ function bubble(m, animate){
 }
 function welcome(){
   return `<div class="welcome">
-    <div class="msg bot"><div class="md"><p>Hi! I’m your English assistant. What do you want to practise today?</p></div></div>
+    <div class="msg bot"><div class="md"><p>Hi! I’m your English assistant. What do you want to practice today?</p></div></div>
     <ul class="starters">${STARTERS.map((s, k) => `<li><button type="button" data-starter="${k}"><span class="ic">${IC[s.icon]}</span><span><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></span></button></li>`).join('')}</ul>
   </div>`;
 }
@@ -2387,7 +2660,7 @@ chatEl.addEventListener('click', e => {
   const sd = e.target.closest('[data-send]'); if (sd){ ask(sd.dataset.send); return; }
   const slow = e.target.closest('[data-say-slow]'); if (slow){ speak(slow.dataset.saySlow, null, 0.62); return; }
   if (e.target.closest('[data-retry]')){ const lastU = [...ST.msgs].reverse().find(m => m.r === 'u'); if (lastU){ ST.msgs.splice(ST.msgs.lastIndexOf(lastU), 1); logEl.querySelectorAll('.msg.me'); renderLog(); ask(lastU.t); } return; }
-  const md_ = e.target.closest('.seg [data-mode]'); if (md_){ setMode(md_.dataset.mode); return; }
+  const md_ = e.target.closest('.seg [data-mode]'); if (md_){ setMode(md_.dataset.mode); if (md_.dataset.mode === 'chat') frameNotice(); return; }
   if (e.target.closest('.chat-voice')){ setVoice(!ST.voice); return; }
   if (e.target.closest('.chat-reset')){ if (canSpeak) synth.cancel(); ST.msgs = []; saveChat(); renderLog(); renderSugg(); input.focus(); return; }
 });
@@ -2395,7 +2668,15 @@ chatEl.addEventListener('click', e => {
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
 if (!Rec) micBtn.hidden = true;
+function frameNotice(){
+  if (!IN_FRAME || $('.frame-note', logEl)) return false;
+  if (!ST.msgs.length) logEl.innerHTML = '';
+  const n = document.createElement('div'); n.className = 'msg bot frame-note enter';
+  n.innerHTML = `<p>To speak with me, open the assistant in a new window. The microphone does not work inside Google Sites.</p><div class="msg-acts"><button type="button" class="btn open-win" data-open-win>${I.ext} Open in a new window</button></div>`;
+  logEl.appendChild(n); scrollLog(); return true;
+}
 micBtn.addEventListener('click', () => {
+  if (IN_FRAME){ frameNotice(); return; }
   if (rec){ rec.stop(); return; }
   try {
     rec = new Rec(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
@@ -2413,9 +2694,8 @@ renderLog(); renderSugg();
 const fab = $('#ai-fab'), panel = $('#ai-panel'), slot = $('.ai-slot', panel), panelCtx = $('.ai-ctx', panel);
 let lastFocus = null;
 function placeChat(){
-  const home = $('#chat-home', main);
-  if (home){ if (chatEl.parentElement !== home) home.appendChild(chatEl); closeAssistant(true); }
-  else if (chatEl.parentElement !== slot) slot.appendChild(chatEl);
+  if ($('#old-chat', main)) closeAssistant(true);
+  if (chatEl.parentElement !== slot) slot.appendChild(chatEl);
   scrollLog(true);
 }
 function fabLabel(){ return CTX.lesson ? 'Ask about this lesson' : CTX.phase ? `Ask about Module ${CTX.phase.n}` : 'Ask the assistant'; }
@@ -2425,13 +2705,13 @@ function refreshAssistant(){
   const where = CTX.lesson ? LESSONS[CTX.lesson].title : CTX.phase ? phaseTitle(CTX.phase) : '';
   $('.chat-ctx', chatEl).textContent = where ? 'Helping with: ' + where : 'Online · Ready to help';
   panelCtx.textContent = where;
-  fab.hidden = !!$('#chat-home', main) || !API;
+  fab.hidden = !!$('#old-chat', main) || !API;
   placeChat(); if (!ST.sending) renderSugg();
 }
 function openAssistant(prompt){
   if (!API){ return; }
-  const home = $('#chat-home', main);
-  if (home){ home.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); if (prompt) ask(prompt); else setTimeout(() => input.focus({ preventScroll: true }), 300); return; }
+  const home = $('#old-chat', main);
+  if (home && !prompt){ home.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   lastFocus = document.activeElement;
   panel.classList.add('open'); panel.removeAttribute('inert'); document.body.classList.add('ai-open');
   fab.setAttribute('aria-expanded', 'true');
@@ -2510,7 +2790,7 @@ function afterRender(){
   }
   // quiz
   $$('[data-quiz]', main).forEach(list => {
-    const scoreEl = $('[data-score]', main); const total = $$('.qitem', list).length;
+    const scope = list.closest('section') || main; const scoreEl = $('[data-score]', scope); const total = $$('.qitem', list).length; const doneMsg = $('[data-eval-done]', scope);
     list.addEventListener('change', e => {
       const input = e.target; if (input.type !== 'radio') return;
       const fs = input.closest('fieldset'); const fb = $('.feedback', fs);
@@ -2523,6 +2803,7 @@ function afterRender(){
       if (ok) fb.textContent = 'Correct.'; else { fb.innerHTML = `Not quite. The answer is “${esc(right)}”. `; const b = document.createElement('button'); b.type = 'button'; b.className = 'link-ask'; b.dataset.ask = `Why is “${right}” correct in this sentence: “${$('legend', fs).textContent}”? Explain in simple English.`; b.innerHTML = I.chat + ' Ask the assistant why'; fb.appendChild(b); }
       const score = $$('fieldset[data-answered="ok"]', list).length;
       if (scoreEl) scoreEl.textContent = `${score} / ${total}`;
+      if (doneMsg) doneMsg.hidden = score !== total;
     });
   });
   // lesson side toggle
@@ -2535,7 +2816,19 @@ function afterRender(){
 }
 
 /* ---------- global delegation ---------- */
+function openNewWindow(){
+  // inside Google Sites the page itself (on GitHub) opens, so the microphone works; on the site itself the full assistant opens
+  const url = IN_FRAME ? location.href : (ASSIST ? ASSIST + '/' : location.href);
+  window.open(url, '_blank', 'noopener');
+}
+document.addEventListener('submit', e => {
+  const f = e.target.closest('.practice-write'); if (!f) return;
+  e.preventDefault(); const ta = $('textarea', f); const t = ta.value.trim();
+  if (!t){ ta.focus(); return; }
+  openAssistant(`Check my sentence about ${f.dataset.title}. Correct it if needed and explain in simple English: “${t}”`); ta.value = '';
+});
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-open-win]')){ openNewWindow(); return; }
   const fin = e.target.closest('[data-finish]');
   if (fin){ done.add(fin.dataset.finish); saveDone(); }
   const jp = e.target.closest('[data-jump]');
@@ -2566,7 +2859,7 @@ document.addEventListener('error', e => {
   if (reel){ const on = img.classList.contains('on'); img.remove(); if (on && reel.firstElementChild) reel.firstElementChild.classList.add('on'); return; }
   const fig = img.closest('figure'); const alt = img.alt || 'Image';
   const src = img.currentSrc || img.src;
-  const box = `<div class="img-off"><span class="ipa-big" aria-hidden="true">/ɪ/</span><strong>${esc(alt)}</strong><a href="${esc(src)}" target="_blank" rel="noopener">Open the image</a></div>`;
+  const box = `<div class="img-off"><strong>${esc(alt)}</strong><a href="${esc(src)}" target="_blank" rel="noopener">Open the image</a></div>`;
   if (fig){ fig.classList.add('off'); const btn = img.closest('button'); (btn || img).outerHTML = box; }
   else img.style.visibility = 'hidden';
 }, true);
