@@ -784,6 +784,9 @@ dialog.lightbox p{color:#fff;margin:10px 0 0;font-size:var(--step-small)}
 .md-close{position:absolute;top:12px;right:12px;width:40px;height:40px;background:rgba(255,255,255,.85)}
 @media (max-width:600px){.md-inner{grid-template-columns:1fr}.md-photo{aspect-ratio:1;max-height:46vh}.md-text h3{margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.member-dlg[open]{animation:none}.member .pic{transition:none}}
+.team{margin-top:clamp(28px,4vw,56px)}
+.about-body{margin-top:clamp(56px,7vw,104px)}
+.page-head + .team{margin-top:0}
 
 </style>
 </head>
@@ -2008,7 +2011,7 @@ c u.p_teacher | The mistakes were corrected by the teacher.
 const TEAM = [
   { name: 'Reyna Elizabeth Ramírez Pérez', photo: 'team.1' },
   { name: 'Josué Wilmer Hernández Quintanilla', photo: 'team.2' },
-  { name: 'Joel Adonay Contreras Hernández', photo: 'team.3', role: 'Team leader', text: 'Joel leads the team. He cares about the team, keeps track of the work, gives constructive feedback and acts for the benefit of the team and the project.' },
+  { name: 'Joel Adonay Contreras Hernández', photo: 'team.3' },
   { name: 'José Balmore Hernández Chacón', photo: 'team.4' },
   { name: 'Griselda Evangelina Morales Henríquez', photo: null }
 ];
@@ -2525,7 +2528,8 @@ function viewAbout(){
     <h1>About the project.</h1>
     <p class="lead">${esc(ABOUT.purpose)}</p>
   </header>
-  <div class="wrap grid">
+  ${teamSection()}
+  <div class="wrap grid about-body">
     <div class="prose" style="grid-column:1 / span 7">
       <p><strong>${esc(ABOUT.title)}.</strong></p>
       <h2>Summary</h2>
@@ -2538,8 +2542,7 @@ function viewAbout(){
     <figure style="grid-column:9 / -1;margin:0" class="about-fig">
       <img src="${imgUrl('u.about')}" alt="Illustration of students studying together with laptops" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface)">
     </figure>
-  </div>
-  ${teamSection()}`;
+  </div>`;
 }
 
 /* ---------- the team: photo grid + a small profile window ---------- */
