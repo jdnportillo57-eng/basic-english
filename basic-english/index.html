@@ -858,7 +858,7 @@ dialog.lightbox p{color:#fff;margin:10px 0 0;font-size:var(--step-small)}
       </div>
       <div>
         <h2>Course</h2>
-        <ul><li><a href="#phase-1">Module 1: Foundations</a></li><li><a href="#phase-2">Module 2: The past</a></li><li><a href="#phase-3">Module 3: The future</a></li><li><a href="#phase-4">Module 4: Longer sentences</a></li></ul>
+        <ul><li><a href="#phase-1">Phase 1: Foundations</a></li><li><a href="#phase-2">Phase 2: The past</a></li><li><a href="#phase-3">Phase 3: The future</a></li><li><a href="#phase-4">Phase 4: Longer sentences</a></li></ul>
       </div>
       <div>
         <h2>Project</h2>
@@ -907,7 +907,7 @@ const COURSE = [
 {
   id: 'phase-1', n: 1, title: 'Foundations', short: 'Foundations',
   line: 'First, the foundations.',
-  lead: 'The alphabet, the verb to have, places, routines and quantities: everything you need for your first conversations.',
+  lead: 'Explore 24 essential modules covering the alphabet, the verb to have, places, routines, and quantities—everything you need for your first conversations.',
   quiz: 'https://share.gemini.google/8ABJ7MDpMPhV',
   cover: 'u.cover1',
   units: [
@@ -928,9 +928,9 @@ const COURSE = [
 {
   id: 'phase-2', n: 2, title: 'Expansion of the past and descriptions', short: 'The past and descriptions',
   line: 'Then, stories in the past.',
-  lead: 'Talk about the past, describe people and places, compare things and give advice.',
+  lead: 'Explore 5 essential modules to talk about the past, describe people and places, compare things, and give advice.',
   quiz: 'https://share.gemini.google/m1s1CWJJJic3',
-  intro: { video: '1rPV3el3F2yYPG98WruLgWMziKW0XKYM-', title: 'Welcome to Module 2' },
+  intro: { video: '1rPV3el3F2yYPG98WruLgWMziKW0XKYM-', title: 'Welcome to Phase 2' },
   cover: 'u.cover2',
   units: [{ title: '', lessons: ['past-simple','past-time-expressions','past-continuous','comparatives','modal-verbs'] }],
   check: [
@@ -945,9 +945,9 @@ const COURSE = [
 {
   id: 'phase-3', n: 3, title: 'Future plans and life experiences', short: 'The future and experiences',
   line: 'Next, plans for the future.',
-  lead: 'Plans with be going to, arrangements with the present continuous, decisions with will, and experiences with the present perfect.',
+  lead: 'Explore 4 essential modules covering plans with be going to, arrangements with the present continuous, decisions with will, and experiences with the present perfect.',
   quiz: 'https://share.gemini.google/PqBoxl6WkrEL',
-  intro: { video: '1pzfn5fDG4m-PMVO2ROEjBbNYnEhaxvBt', title: 'An overview of Module 3' },
+  intro: { video: '1pzfn5fDG4m-PMVO2ROEjBbNYnEhaxvBt', title: 'An overview of Phase 3' },
   cover: 'u.cover3',
   units: [{ title: '', lessons: ['going-to','present-continuous-future','will','present-perfect'] }],
   check: [
@@ -962,9 +962,9 @@ const COURSE = [
 {
   id: 'phase-4', n: 4, title: 'Conditionals, verb patterns and the passive', short: 'Longer sentences',
   line: 'Finally, longer sentences.',
-  lead: 'Real possibilities with the first conditional, verb patterns, relative clauses and the passive voice.',
+  lead: 'Explore 4 essential modules covering real possibilities with the first conditional, verb patterns, relative clauses, and the passive voice.',
   quiz: '',
-  intro: { video: '15S-1xBiprw6-ihi19RzD3RLdYvRzKdiS', title: 'Welcome to Module 4' },
+  intro: { video: '15S-1xBiprw6-ihi19RzD3RLdYvRzKdiS', title: 'Welcome to Phase 4' },
   cover: 'u.cover4',
   units: [{ title: '', lessons: ['first-conditional','verb-patterns','relative-clauses','passive-voice'] }],
   check: [
@@ -1246,7 +1246,7 @@ f Will + subject + base verb + complement?
 - Will you help me with my homework?
 - Will she call you later?
 - Will they win the match tomorrow?
-n You will study will in depth in Module 3.
+n You will study will in depth in Phase 3.
 `},
 'daily-routines': { title: 'Daily routines', body: `
 p A routine is what you do every day. Learn the actions for each part of the day.
@@ -2055,7 +2055,7 @@ const TEAM = [
   { name: 'Josué Wilmer Hernández Quintanilla', photo: 'team.2' },
   { name: 'Joel Adonay Contreras Hernández', photo: 'team.3' },
   { name: 'José Balmore Hernández Chacón', photo: 'team.4' },
-  { name: 'Griselda Evangelina Morales Henríquez', photo: null }
+  { name: 'Griselda Evangelina Morales Henríquez', photo: 'team.5' }
 ];
 
 const ABOUT = {
@@ -2262,7 +2262,7 @@ function saveDone(){ try { localStorage.setItem(KEY, JSON.stringify([...done]));
 const countDone = ph => phaseLessons(ph).filter(id => done.has(id)).length;
 function meter(ph){
   const n = phaseLessons(ph).length, d = countDone(ph);
-  return `<span class="meter"><span class="track" aria-hidden="true"><span class="fill" style="transform:scaleX(${n ? d/n : 0})"></span></span><span>${d} of ${n} learned</span></span>`;
+  return `<span class="meter"><span class="track" aria-hidden="true"><span class="fill" style="transform:scaleX(${n ? d/n : 0})"></span></span><span>${d} of ${n} modules completed</span></span>`;
 }
 
 /* ---------- speech ---------- */
@@ -2345,7 +2345,7 @@ function mediaCard(kind, id, title){
 function crumbs(items){
   return `<nav aria-label="Breadcrumb"><ol class="crumbs">${items.map(([t,h], k) => `<li>${h ? `<a href="${h}">${esc(t)}</a>` : `<span${k === items.length - 1 ? ' aria-current="page"' : ''}>${esc(t)}</span>`}</li>`).join('')}</ol></nav>`;
 }
-function phaseTitle(ph){ return `Module ${ph.n}: ${ph.title}`; }
+function phaseTitle(ph){ return `Phase ${ph.n}: ${ph.title}`; }
 
 /* ---------- views ---------- */
 const REEL = ['u.cover1','u.hh_smile','u.v_france','u.family','u.c_time','u.v_dance'];
@@ -2381,7 +2381,7 @@ function viewHome(){
       </div>
       <h1 id="hero-title">Your English Virtual Assistance Tool to Support the Basic English Language</h1>
       <div class="stage-side">
-        <p class="stage-lead">Ask anything about English. It knows the ${ORDER.length} complementary lessons of this course.</p>
+        <p class="stage-lead">Ask anything about English. It knows the ${ORDER.length} complementary modules of this course.</p>
         <section class="instructions" aria-labelledby="home-ins">
           <h2 id="home-ins">Instructions</h2>
           <ol>
@@ -2404,9 +2404,9 @@ function viewHome(){
 
   <section class="section wrap path" aria-labelledby="path-title">
     <h2 id="path-title" class="path-title">Learn step by step.</h2>
-    <p class="path-lead">${ORDER.length} lessons in four modules, with pictures and audio. The assistant goes with you on every page.</p>
+    <p class="path-lead">${ORDER.length} modules in four phases, with pictures and audio. The assistant goes with you on every page.</p>
     <ol class="stair">
-      ${COURSE.map((ph,k) => `<li class="reveal" style="--i:${k}"><a href="#${ph.id}"><span class="txt"><span class="big">${esc(ph.line)}</span><span class="small">${esc(ph.lead)} ${phaseLessons(ph).length} lessons.</span></span><img src="${imgUrl(ph.cover)}" alt="" loading="lazy" decoding="async"></a></li>`).join('')}
+      ${COURSE.map((ph,k) => `<li class="reveal" style="--i:${k}"><a href="#${ph.id}"><span class="txt"><span class="big">${esc(ph.line)}</span><span class="small">${esc(ph.lead)}</span></span><img src="${imgUrl(ph.cover)}" alt="" loading="lazy" decoding="async"></a></li>`).join('')}
     </ol>
   </section>
 
@@ -2414,10 +2414,10 @@ function viewHome(){
     <h2 id="faq-title">Before you start.</h2>
     <div class="qs">
       ${[
-        ['Do I need an account?','No. The assistant and the lessons are open to everyone. Your conversation and your progress are saved in this browser, on this device.'],
+        ['Do I need an account?','No. The assistant and the modules are open to everyone. Your conversation and your progress are saved in this browser, on this device.'],
         ['What can I ask?','Anything about English: the meaning of a word, how to pronounce it, a grammar rule, or a sentence you want to check. You can also just talk with it.'],
         ['How do I practice speaking?','Press the microphone, allow it when your browser asks, and speak in English. It works best in Chrome or Edge. Inside Google Sites, press Open in a new window first.'],
-        ['Can teachers use it in class?','Yes. Every lesson has its own link, so a teacher can share exactly the topic of the day.']
+        ['Can teachers use it in class?','Yes. Every module has its own link, so a teacher can share exactly the topic of the day.']
       ].map(([q,a]) => `<details><summary>${esc(q)} ${I.chev}</summary><p>${esc(a)}</p></details>`).join('')}
     </div>
   </section>`;
@@ -2427,9 +2427,9 @@ function viewCourse(){
   return `
   <header class="page-head wrap">
     ${crumbs([['Home','#'],['Course']])}
-    <h1>The course, in four modules.</h1>
-    <p class="lead">Start with Module 1 and move forward when you feel ready. Each module ends with a self-check.</p>
-    ${(() => { const nx = ORDER.find(id => !done.has(id)); if (!nx) return ''; const w = WHERE[nx]; return `<a class="next-up" href="${lessonUrl(nx)}"><span class="nu-label">${done.size ? 'Next up' : 'Start here'}</span><span class="nu-title">${esc(LESSONS[nx].title)}</span><span class="nu-meta">Module ${w.phase.n} · lesson ${phaseLessons(w.phase).indexOf(nx)+1} of ${phaseLessons(w.phase).length}</span><span class="nu-go">${I.arrow}</span></a>`; })()}
+    <h1>The course, in four phases.</h1>
+    <p class="lead">Complete all four phases step by step. Each phase groups essential modules together and ends with a self-check.</p>
+    ${(() => { const nx = ORDER.find(id => !done.has(id)); if (!nx) return ''; const w = WHERE[nx]; return `<a class="next-up" href="${lessonUrl(nx)}"><span class="nu-label">${done.size ? 'Next up' : 'Start here'}</span><span class="nu-title">${esc(LESSONS[nx].title)}</span><span class="nu-meta">Phase ${w.phase.n} · module ${phaseLessons(w.phase).indexOf(nx)+1} of ${phaseLessons(w.phase).length}</span><span class="nu-go">${I.arrow}</span></a>`; })()}
   </header>
   <ol class="phase-rows wrap">
     ${COURSE.map(ph => `
@@ -2438,7 +2438,7 @@ function viewCourse(){
       <div class="txt">
         <h2><a href="#${ph.id}">${esc(phaseTitle(ph))}</a></h2>
         <p>${esc(ph.lead)}</p>
-        <div class="row-meta">${meter(ph)}<a class="link-arrow" href="#${ph.id}">${countDone(ph) ? 'Continue' : 'Open module'} ${I.arrow}</a></div>
+        <div class="row-meta">${meter(ph)}<a class="link-arrow" href="#${ph.id}">${countDone(ph) ? 'Continue' : 'Open phase'} ${I.arrow}</a></div>
       </div>
     </li>`).join('')}
   </ol>`;
@@ -2450,7 +2450,7 @@ function viewPhase(ph){
   const idx = COURSE.indexOf(ph);
   return `
   <header class="page-head wrap">
-    ${crumbs([['Home','#'],['Course','#course'],['Module ' + ph.n]])}
+    ${crumbs([['Home','#'],['Course','#course'],['Phase ' + ph.n]])}
     <div class="phase-head">
       <div class="copy">
         <h1>${esc(phaseTitle(ph))}</h1>
@@ -2471,9 +2471,9 @@ function viewPhase(ph){
     </section>`).join('')}
   </div>
   ${quizBlock(ph)}
-  <nav class="wrap pager" aria-label="Modules">
-    ${idx > 0 ? `<a href="#${COURSE[idx-1].id}"><span class="dir">Previous module</span><span class="ttl">${esc(phaseTitle(COURSE[idx-1]))}</span></a>` : '<span></span>'}
-    ${idx < COURSE.length-1 ? `<a class="next" href="#${COURSE[idx+1].id}"><span class="dir">Next module</span><span class="ttl">${esc(phaseTitle(COURSE[idx+1]))}</span></a>` : ''}
+  <nav class="wrap pager" aria-label="Phases">
+    ${idx > 0 ? `<a href="#${COURSE[idx-1].id}"><span class="dir">Previous phase</span><span class="ttl">${esc(phaseTitle(COURSE[idx-1]))}</span></a>` : '<span></span>'}
+    ${idx < COURSE.length-1 ? `<a class="next" href="#${COURSE[idx+1].id}"><span class="dir">Next phase</span><span class="ttl">${esc(phaseTitle(COURSE[idx+1]))}</span></a>` : ''}
   </nav>`;
 }
 
@@ -2483,7 +2483,7 @@ function quizBlock(ph){
     <div class="wrap check-grid">
       <div class="check-intro">
         <h2 id="check-title">Check yourself.</h2>
-        <p>Six quick questions about Module ${ph.n}. Choose an answer to see if it is right.</p>
+        <p>Six quick questions about Phase ${ph.n}. Choose an answer to see if it is right.</p>
         <p class="score" aria-live="polite" data-score>0 / ${ph.check.length}</p>
         ${ph.quiz ? `<a class="link-arrow" href="${esc(ph.quiz)}" target="_blank" rel="noopener">Take the full Gemini quiz ${I.ext}</a>` : `<a class="link-arrow" href="#assistant">Practice more with the assistant ${I.arrow}</a>`}
       </div>
@@ -2523,8 +2523,8 @@ function viewLesson(id){
   const prev = ORDER[gi-1], next = ORDER[gi+1];
   const unitName = ph.units.length > 1 ? w.unit.title : '';
   const side = `
-    <aside class="side" data-open="false" aria-label="Lessons in Module ${ph.n}">
-      <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-body">Module ${ph.n} · lesson ${ids.indexOf(id)+1} of ${ids.length} ${I.chev}</button>
+    <aside class="side" data-open="false" aria-label="Modules in Phase ${ph.n}">
+      <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-body">Phase ${ph.n} · module ${ids.indexOf(id)+1} of ${ids.length} ${I.chev}</button>
       <div class="side-body" id="side-body">
         <h2><a href="#${ph.id}">${esc(phaseTitle(ph))}</a></h2>
         ${ph.units.map(u => `${ph.units.length>1?`<p class="unit-name">${esc(u.title)}</p>`:''}<ol>${u.lessons.map(lid => `<li class="${done.has(lid)?'done':''}"><a href="${lessonUrl(lid)}" ${lid===id?'aria-current="page"':''}><span class="dot" aria-hidden="true"></span><span>${esc(LESSONS[lid].title)}</span></a></li>`).join('')}</ol>`).join('')}
@@ -2534,7 +2534,7 @@ function viewLesson(id){
   <div class="wrap lesson-layout">
     ${side}
     <article class="article">
-      <p class="lesson-meta"><a href="#${ph.id}">Module ${ph.n}</a><span>Lesson ${ids.indexOf(id)+1} of ${ids.length}${unitName ? ' · ' + esc(unitName) : ''}</span></p>
+      <p class="lesson-meta"><a href="#${ph.id}">Phase ${ph.n}</a><span>Module ${ids.indexOf(id)+1} of ${ids.length}${unitName ? ' · ' + esc(unitName) : ''}</span></p>
       <div class="lesson-progress" aria-hidden="true"><span style="transform:scaleX(${(ids.indexOf(id)+1)/ids.length})"></span></div>
       <h1>${esc(L.title)}</h1>
       <p class="word-line">${sayBtn(L.title.replace(/:.*/,''), 'Listen: ' + L.title)}<span>Listen to the title</span></p>
@@ -2552,8 +2552,8 @@ function viewLesson(id){
         <h2 class="part-h" id="pp-t"><span class="num">2</span>Practice</h2>
         <div class="ai-band">
           <span class="band-echo">${echoSVG(true)}</span>
-          <h3>Practice this lesson with Echo, the assistant.</h3>
-          <p>Tap a question. The assistant answers next to the lesson.</p>
+          <h3>Practice this module with Echo, the assistant.</h3>
+          <p>Tap a question. The assistant answers next to the module.</p>
           <div class="ai-chips">${prompts().map(p => `<button type="button" class="chip" data-ask="${esc(p)}">${esc(p)}</button>`).join('')}</div>
         </div>
         <form class="practice-write" data-title="${esc(L.title)}">
@@ -2572,10 +2572,10 @@ function viewLesson(id){
             <p class="feedback" aria-live="polite"></p>
           </fieldset></li>`).join('')}
         </ol>
-        <p class="eval-done" data-eval-done hidden>${I.check} Great work! You answered everything right. You can mark this lesson as learned.</p>
+        <p class="eval-done" data-eval-done hidden>${I.check} Great work! You answered everything right. You can mark this module as completed.</p>
       </section>` : ''}
       <footer class="lesson-foot">
-        ${next ? `<a class="btn big-next" href="${lessonUrl(next)}" data-finish="${id}">Got it, next lesson ${I.arrow}</a><p class="next-name">Next: ${esc(LESSONS[next].title)}${WHERE[next].phase !== ph ? ` · Module ${WHERE[next].phase.n}` : ''}</p>`
+        ${next ? `<a class="btn big-next" href="${lessonUrl(next)}" data-finish="${id}">Got it, next module ${I.arrow}</a><p class="next-name">Next: ${esc(LESSONS[next].title)}${WHERE[next].phase !== ph ? ` · Phase ${WHERE[next].phase.n}` : ''}</p>`
                : `<a class="btn big-next" href="#${ph.id}" data-finish="${id}">Got it, check yourself ${I.arrow}</a><p class="next-name">You reached the last lesson of the course.</p>`}
         <div class="foot-row">
           ${prev ? `<a class="link-arrow back" href="${lessonUrl(prev)}">${I.back} ${esc(LESSONS[prev].title)}</a>` : '<span></span>'}
@@ -2678,7 +2678,7 @@ document.addEventListener('keydown', e => {
 });
 
 function viewNotFound(){
-  return `<section class="wrap empty-state"><h1>We could not find that page.</h1><p class="lead" style="margin-top:20px">The link may be old. Go back to the course and pick a module.</p><p><a class="btn" href="#course">See the course ${I.arrow}</a></p></section>`;
+  return `<section class="wrap empty-state"><h1>We could not find that page.</h1><p class="lead" style="margin-top:20px">The link may be old. Go back to the course and pick a phase.</p><p><a class="btn" href="#course">See the course ${I.arrow}</a></p></section>`;
 }
 
 /* ---------- the assistant: a native chat on the course's own API ---------- */
@@ -2715,7 +2715,7 @@ function apiContext(){
   const base = 'COURSE CONTEXT — Basic English (A1–A2) for English majors at Universidad Tecnológica de El Salvador. Always answer in English only, never in Spanish, with short, simple and friendly sentences.';
   if (!CTX.phase) return base + ' The student is on the home page: greet them and help them start practicing.';
   const ph = CTX.phase;
-  let c = `${base} The student is studying Module ${ph.n}: ${ph.title}. Topics: ${phaseLessons(ph).map(id => LESSONS[id].title).join('; ')}.`;
+  let c = `${base} The student is studying Phase ${ph.n}: ${ph.title}. Topics: ${phaseLessons(ph).map(id => LESSONS[id].title).join('; ')}.`;
   if (CTX.lesson){ const L = LESSONS[CTX.lesson]; const p = (L.body.match(/^p (.+)$/m) || [])[1] || ''; c += ` Current lesson: “${L.title}”. ${p}`; }
   return c;
 }
@@ -2725,7 +2725,7 @@ function prompts(){
     const ex = (L.body.match(/^- (.+)$/m) || [])[1];
     return [`Explain ${t} in simple English, with examples.`, `Give me 5 new examples of ${t}.`, `Quiz me on ${t}, one question at a time.`].concat(ex ? [`How do I pronounce “${ex.replace(/^(Active|Passive): /,'')}”?`] : []);
   }
-  if (CTX.phase) return [`What will I learn in Module ${CTX.phase.n}?`, `Quiz me on Module ${CTX.phase.n}, one question at a time.`, `Give me a short reading for Module ${CTX.phase.n}.`];
+  if (CTX.phase) return [`What will I learn in Phase ${CTX.phase.n}?`, `Quiz me on Phase ${CTX.phase.n}, one question at a time.`, `Give me a short reading for Phase ${CTX.phase.n}.`];
   return ['Help me introduce myself in English.', 'Teach me 5 useful words for today.', 'How do I pronounce “comfortable”?'];
 }
 const FOLLOW = ['Give me more examples.', 'Say it more simply.', 'Quiz me on this.', 'Give me a short dialogue.'];
@@ -2887,7 +2887,7 @@ function placeChat(){
   if (chatEl.parentElement !== slot) slot.appendChild(chatEl);
   scrollLog(true);
 }
-function fabLabel(){ return CTX.lesson ? 'Ask about this lesson' : CTX.phase ? `Ask about Module ${CTX.phase.n}` : 'Ask the assistant'; }
+function fabLabel(){ return CTX.lesson ? 'Ask about this module' : CTX.phase ? `Ask about Phase ${CTX.phase.n}` : 'Ask the assistant'; }
 function refreshAssistant(){
   const lbl = $('.ai-fab-label', fab); const next = fabLabel();
   if (lbl.textContent !== next){ lbl.classList.add('swap'); setTimeout(() => { lbl.textContent = next; lbl.classList.remove('swap'); }, 140); }
