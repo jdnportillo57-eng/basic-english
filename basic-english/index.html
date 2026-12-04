@@ -1815,6 +1815,7 @@ img p2.9 | Summary of modal verbs
 p In this lesson you will talk about future activities and plans using be going to.
 p We use be going to for plans we already decided and for predictions based on what we can see now.
 f Subject + am / is / are + going to + verb + complement
+audio 1tBiJt5ypZyfzj4pWrdya6Ld0Lz5fSSUn | Audio: the future with be going to
 ## Vocabulary
 p Watch the video, then review each word and the example sentences.
 video 16GOL9s64-RDOyNEpgw9eITDomEQXwH4c | Video: time expressions for the future
@@ -1852,7 +1853,6 @@ p We use the present continuous for future plans that are already organized or a
 d temporary situations | situations that last only for a short time
 d fixed future plans | events that are already organized or scheduled
 f Subject + am / is / are + verb-ing + complement + time expression
-video 1tBiJt5ypZyfzj4pWrdya6Ld0Lz5fSSUn | Video: the present continuous for the future
 ## Vocabulary
 p Learn these words and practice their pronunciation.
 c p3.8 | these days
@@ -3017,6 +3017,7 @@ document.addEventListener('submit', e => {
   openAssistant(`Check my sentence about ${f.dataset.title}. Correct it if needed and explain in simple English: “${t}”`); ta.value = '';
 });
 document.addEventListener('click', e => {
+  if (e.target.closest('a.skip')){ e.preventDefault(); const m = $('#main'); m.setAttribute('tabindex','-1'); m.focus(); return; }
   if (e.target.closest('[data-open-win]')){ openNewWindow(); return; }
   const fin = e.target.closest('[data-finish]');
   if (fin){ done.add(fin.dataset.finish); saveDone(); }
